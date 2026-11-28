@@ -40,7 +40,6 @@ Live decompilation progress is tracked on [ByteMatch](https://bytematch.dev/Koed
 | `main/gamespy/hashtable` | 784 | 19.39% | 58.62% | 1 / 4 |
 <!-- progress:end -->
 
-![Decompilation completion and function map](progress/decompdecomp-progress.svg)
 
 You can also inspect or validate progress locally with:
 
@@ -50,9 +49,9 @@ python tools/progress.py --check
 
 ## Supported Versions
 
-| Version | Region | Serial | Target | Expected SHA-1 (`game.elf.overlays.rom`) |
+| Version | Region | Serial | Target | 
 | --- | --- | --- | --- | --- |
-| v1.00 | NTSC-U | `SLUS-21172` | Primary | `edc9e5ac46f74a10a30e27889b1d2d0a3889b574` |
+| v1.00 | NTSC-U | `SLUS-21172` | Primary | 
 
 > [!NOTE]
 > PAL and other regional versions may be added in the future. See [games.json](games.json) for the machine-readable version manifest.
