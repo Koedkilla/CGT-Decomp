@@ -8,11 +8,6 @@
 
 This project's structure and conventions are inspired by the [OpenRAC](https://github.com/OpenRAC) decompilation projects:
 
-- [rac1-decomp](https://github.com/OpenRAC/rac1-decomp) — Ratchet & Clank (PS2)
-- [rac2-decomp](https://github.com/OpenRAC/rac2-decomp) — Ratchet & Clank: Going Commando (PS2)
-- [rac3-decomp](https://github.com/OpenRAC/rac3-decomp) — Ratchet & Clank: Up Your Arsenal (PS2)
-- [rac4-decomp](https://github.com/OpenRAC/rac4-decomp) — Ratchet: Deadlocked (PS2)
-
 ## Tools
 
 - [decompdecomp](https://github.com/n-delic/decompdecomp) — Decompilation project manager and byte-for-byte match judge

@@ -91,7 +91,7 @@ This repository is part of a planned multi-game decompilation effort for the Con
 | Conflict: Vietnam | 2004 | PS2 | `SLUS-21045` | *Planned* | — |
 | Conflict: Denied Ops | 2008 | PS3/X360 | — | *Planned* | — |
 
-As additional games are started, cross-game shared code and engine documentation will be tracked in `docs/game/` and linked across repositories following the [OpenRAC](https://github.com/OpenRAC) multi-game convention.
+As additional games are started, cross-game shared code and engine documentation will be tracked in `docs/game/` and linked across repositories.
 
 ## Contributing
 
