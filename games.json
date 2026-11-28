@@ -17,6 +17,11 @@
           "serial": "SLUS-21172",
           "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574",
           "primary": true
+        },
+        {
+          "id": "pal",
+          "name": "PAL v1.00",
+          "serial": "SLES-52573"
         }
       ]
     },

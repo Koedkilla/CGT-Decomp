@@ -49,12 +49,13 @@ python tools/progress.py --check
 
 ## Supported Versions
 
-| Version | Region | Serial | Target | 
-| --- | --- | --- | --- | --- |
-| v1.00 | NTSC-U | `SLUS-21172` | Primary | 
+| Version | Region | Serial | Target |
+| --- | --- | --- | --- |
+| v1.00 | NTSC-U | `SLUS-21172` | Primary |
+| v1.00 | PAL | `SLES-52573` | Secondary |
 
 > [!NOTE]
-> PAL and other regional versions may be added in the future. See [games.json](games.json) for the machine-readable version manifest.
+> Additional regional versions may be added in the future. See [games.json](games.json) for the machine-readable version manifest.
 
 ## Quick Setup
 
