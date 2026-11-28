@@ -1,0 +1,27 @@
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_001A8090(void *);                      /* extern */
+extern M2C_UNK D_F90B80;
+extern M2C_UNK func_003765B8;
+
+void func_001127E0(void) {
+    func_001A8090(&func_003765B8 + 8);
+    if (M2C_FIELD(&D_F90B80, s32 *, 0x5C60) > 0) {
+        M2C_FIELD(&D_F90B80, s32 *, 0x5C60) = -1;
+        if (M2C_FIELD(&D_F90B80, M2C_UNK (**)(M2C_UNK, M2C_UNK), 0x5C68) != NULL) {
+            M2C_FIELD(&D_F90B80, M2C_UNK (**)(M2C_UNK, M2C_UNK), 0x5C68)(0, 0);
+        }
+    }
+}

@@ -1,0 +1,42 @@
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_00428C28();                            /* extern */
+M2C_UNK func_00429898(M2C_UNK *);                   /* extern */
+M2C_UNK func_0042A468(M2C_UNK *, M2C_UNK);          /* extern */
+extern void *D_00561654;
+extern M2C_UNK D_007A63E0;
+extern M2C_UNK D_007A66A8;
+extern s32 D_007A6714;
+extern s32 D_007A7318;
+extern s32 D_007A7320;
+
+void func_00428AC8(void) {
+    void *temp_2;
+
+    if ((M2C_FIELD(D_00561654, s32 *, 0x10) ^ 2) == 0) {
+        func_00429898(&D_007A63E0);
+    }
+    temp_2 = D_00561654;
+    if ((M2C_FIELD(D_00561654, s32 *, 0) == 2) == 1) {
+        func_0042A468(&D_007A66A8, 0);
+    }
+    if ((M2C_FIELD(temp_2, s32 *, 0x3C) == 2) == 1) {
+        func_0042A468(&D_007A66A8, 1);
+    }
+    D_007A6714 = 8;
+    func_00428C28();
+    D_007A7320 = 1;
+    D_007A7318 = 0;
+}

@@ -1,0 +1,53 @@
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_003C40F8(void *arg0, s32 arg1) {
+    u8 temp_2;
+    u8 temp_2_2;
+    u8 temp_4;
+    void *temp_3;
+    void *temp_3_2;
+    void *var_3;
+    void *var_6;
+
+    temp_3 = arg0 + 0x40;
+    if (M2C_FIELD(temp_3, u8 *, 4) == 0) {
+        var_6 = NULL;
+    } else {
+        M2C_FIELD(temp_3, s8 *, 5) = 0;
+        var_6 = *M2C_FIELD(arg0, void ***, 0x40);
+    }
+    if (var_6 != NULL) {
+        var_3 = M2C_FIELD(var_6, void **, 0x20);
+loop_6:
+        temp_3_2 = arg0 + 0x40;
+        if (M2C_FIELD(var_3, s32 (**)(void *, s32, void *), 0x1C)(var_6 + M2C_FIELD(var_3, s16 *, 0x18), arg1, var_6) == 0) {
+            temp_2 = M2C_FIELD(temp_3_2, u8 *, 4);
+            if ((temp_2 == 0) || (temp_4 = M2C_FIELD(temp_3_2, u8 *, 5), temp_2_2 = temp_4 + 1, (((s32) temp_4 < (temp_2 - 1)) == 0))) {
+                var_6 = NULL;
+            } else {
+                M2C_FIELD(temp_3_2, u8 *, 5) = temp_2_2;
+                var_6 = *(((temp_2_2 & 0xFF) * 4) + M2C_FIELD(arg0, void ***, 0x40));
+            }
+            if (var_6 != NULL) {
+                var_3 = M2C_FIELD(var_6, void **, 0x20);
+                goto loop_6;
+            }
+            /* Duplicate return node #15. Try simplifying control flow for better match */
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}

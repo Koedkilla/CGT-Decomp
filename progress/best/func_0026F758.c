@@ -1,0 +1,46 @@
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_0026F7E8(void *);                      /* extern */
+
+void func_0026F758(void *arg0) {
+    s32 temp_2_2;
+    s32 var_2;
+    s32 var_3;
+    u32 temp_3;
+    void *temp_2;
+    void *temp_2_3;
+
+    temp_2 = M2C_FIELD(arg0, void **, 0xFC);
+    var_3 = 1;
+    if (M2C_FIELD(temp_2, f32 *, 0xB4) == M2C_FIELD(temp_2, f32 *, 0xBC)) {
+        var_3 = 0;
+    }
+    if (var_3 == 0) {
+        temp_3 = M2C_FIELD(arg0, u32 *, 0x104);
+        if (temp_3 >= 2U) {
+            temp_2_2 = M2C_FIELD(arg0, s32 *, 0x100);
+            var_2 = temp_2_2 - 1;
+            if (temp_2_2 == 0) {
+                var_2 = temp_3 - 1;
+            }
+            M2C_FIELD(arg0, s32 *, 0x100) = var_2;
+            func_0026F7E8(arg0);
+            temp_2_3 = M2C_FIELD(arg0, void **, 0xFC);
+            M2C_FIELD(temp_2_3, s32 *, 0xD0) = 0;
+            M2C_FIELD(temp_2_3, s32 *, 0xC8) = 0;
+            M2C_FIELD(temp_2_3, f32 *, 0xBC) = (f32) (M2C_FIELD(temp_2_3, f32 *, 0xBC) + M2C_FIELD(temp_2_3, f32 *, 0xB0));
+        }
+    }
+}

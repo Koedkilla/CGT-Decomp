@@ -1,0 +1,46 @@
+# Retail dumps, disc images, and game binaries (never commit)
+baserom*/
+disks/
+*.iso
+*.bin
+*.cue
+*.elf
+*.rom
+*.wad
+
+# Local toolchains
+toolchain/
+
+# Build outputs
+build/
+build-*/
+*.o
+*.a
+*.map
+*.d
+
+# Generated disassembly and extracted assets
+asm/
+assets/
+!docs/assets/
+
+# Cloned external tools
+tools/ext/
+
+# Linker scripts generated at build time (keep checked-in extras)
+*.ld
+!config/linker_script_extra.ld
+undefined_funcs_auto.txt
+undefined_syms_auto.txt
+
+# Python & IDE caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+*.db
+*.sqlite*
+.DS_Store
+Thumbs.db

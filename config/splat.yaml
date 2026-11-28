@@ -1,0 +1,53 @@
+sha1: edc9e5ac46f74a10a30e27889b1d2d0a3889b574
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: game.elf
+  target_path: game.elf.overlays.rom
+  elf_path: build/game.elf.elf
+  base_path: .
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 6468336
+  ld_gp_expression: cod_SDATA_START + 0x7FF0
+  ld_script_path: game.elf.ld
+  ld_dependencies: true
+  ld_wildcard_sections: true
+  ld_bss_contains_common: true
+  create_asm_dependencies: true
+  find_file_boundaries: false
+  o_as_suffix: true
+  symbol_addrs_path: [symbol_addrs.txt]
+  reloc_addrs_path: [reloc_addrs.txt]
+  extensions_path: tools/splat_ext
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  named_regs_for_c_funcs: false
+  section_order: [.text, .data, .rodata, .gcc_except_table, .sdata, .sbss, .bss]
+  auto_link_sections: [.data, .rodata, .gcc_except_table, .sdata, .sbss, .bss]
+segments:
+- name: cod
+  type: code
+  start: 0
+  vram: 1048576
+  bss_size: 2212760
+  subalign: null
+  subsegments:
+  - [0, c, cod]
+  - [4515200, data, cod/44E580]
+  - [5119104, data, cod/4E1C80]
+  - [5142528, rodata, cod/4E7800]
+  - [5386624, gcc_except_table, cod/523180]
+  - [5387008, sdata, cod/523300]
+  - {type: sbss, vram: 6435712, name: cod/00623380}
+  - {type: bss, vram: 6435968, name: cod/00623480}
+- [5387120, pad]
+- name: ovl_netgui_a
+  type: code
+  start: 5387136
+  vram: 1048576
+  subsegments:
+  - [5387136, c, ovl_netgui_a]
+- [8008320]

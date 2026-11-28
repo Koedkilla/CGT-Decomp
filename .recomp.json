@@ -1,0 +1,15 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "name": "cgt-decomp",
+  "title": "Conflict: Global Terror",
+  "platform": "ps2",
+  "arch": "mips:r5900",
+  "compiler": "ee-gcc-2.95.3",
+  "versions": [
+    {
+      "id": "us",
+      "name": "NTSC-U (SLUS-21172)",
+      "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574"
+    }
+  ]
+}

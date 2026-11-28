@@ -1,0 +1,55 @@
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 id;                 /* 0x08: low 10 bits of the handle */
+    s32 flags;              /* 0x0C: bit 0 running */
+    unsigned long start;    /* 0x10 */
+    unsigned long total;    /* 0x18 */
+    u8 pad20[0x20];
+} TimerEnt; /* 0x40 */
+
+#define TIMER_ENT(h) ((TimerEnt *)(((u32)(h) >> 10) << 6))
+
+unsigned long func_001AFD40(void);
+unsigned long func_001B2A58(unsigned long n, unsigned long d); /* __udivdi3 */
+
+long func_001B0350(s32 h)
+{
+    TimerEnt *t = TIMER_ENT(h);
+
+    if (h < 0 || (h & 0x3FF) != t->id) {
+        return -1;
+    }
+    if (t->flags & 1) {
+        return t->start - t->total;
+    }
+    return 0;
+}
+
+long func_001B03E8(s32 h)
+{
+    TimerEnt *t = TIMER_ENT(h);
+    long ret;
+
+    if (h < 0 || (h & 0x3FF) != t->id) {
+        return -1;
+    }
+    ret = t->total;
+    if (t->flags & 1) {
+        ret += func_001AFD40() - t->start;
+    }
+    return ret;
+}
+
+void func_001B0620(unsigned long clock, u32 *sec_out, u32 *usec_out)
+{
+    u32 sec;
+
+    sec = func_001B2A58(clock, 0x08CA0000);
+    if (sec_out != NULL) {
+        *sec_out = sec;
+    }
+    if (usec_out != NULL) {
+        *usec_out = func_001B2A58((clock - (unsigned long)sec * 0x08CA0000) * 1000000, 0x08CA0000);
+    }
+}

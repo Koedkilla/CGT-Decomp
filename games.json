@@ -1,0 +1,59 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "series": "Conflict",
+  "games": [
+    {
+      "id": "cgt",
+      "title": "Conflict: Global Terror",
+      "year": 2005,
+      "platform": "ps2",
+      "arch": "mips:r5900",
+      "compiler": "ee-gcc-2.95.3",
+      "repository": ".",
+      "versions": [
+        {
+          "id": "us",
+          "name": "NTSC-U v1.00",
+          "serial": "SLUS-21172",
+          "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "cds",
+      "title": "Conflict: Desert Storm",
+      "year": 2002,
+      "platform": "ps2",
+      "serial": "SLUS-20355",
+      "repository": null,
+      "status": "planned"
+    },
+    {
+      "id": "cds2",
+      "title": "Conflict: Desert Storm II",
+      "year": 2003,
+      "platform": "ps2",
+      "serial": "SLUS-20689",
+      "repository": null,
+      "status": "planned"
+    },
+    {
+      "id": "cv",
+      "title": "Conflict: Vietnam",
+      "year": 2004,
+      "platform": "ps2",
+      "serial": "SLUS-20865",
+      "repository": null,
+      "status": "planned"
+    },
+    {
+      "id": "cdo",
+      "title": "Conflict: Denied Ops",
+      "year": 2008,
+      "platform": "ps3",
+      "repository": null,
+      "status": "planned"
+    }
+  ]
+}
