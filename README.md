@@ -1,5 +1,8 @@
 # Conflict: Global Terror Decompilation (`cgt-decomp`)
 
+[![Code](https://bytematch.dev/Koedkilla/CGT-Decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://bytematch.dev/Koedkilla/CGT-Decomp)
+[![Functions](https://bytematch.dev/Koedkilla/CGT-Decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://bytematch.dev/Koedkilla/CGT-Decomp)
+
 A community matching decompilation project for **Conflict: Global Terror** (2005, PlayStation 2 — `SLUS-21172`).
 
 This is the first game in the **Conflict Series Decompilation** effort. Future repositories for other titles in the series (*Conflict: Desert Storm*, *Conflict: Desert Storm II*, *Conflict: Vietnam*, *Conflict: Denied Ops*) will follow the same conventions.
@@ -10,15 +13,31 @@ This is the first game in the **Conflict Series Decompilation** effort. Future r
 ## Progress
 
 <!-- progress:start -->
-Current decompilation progress is tracked in [progress/README.md](progress/README.md) using [decompdecomp](https://github.com/n-delic/decompdecomp):
+Live decompilation progress is tracked on [ByteMatch](https://bytematch.dev/Koedkilla/CGT-Decomp) (with [decompdecomp](https://github.com/n-delic/decompdecomp) project data in [progress/README.md](progress/README.md)):
 
 | Metric | Value |
 | --- | --- |
-| Matched functions | 7,194 |
-| Best attempts | 8,374 |
-| Total functions | 17,291 |
-| Completion | 41.6% |
-| Set aside | 3,454 |
+| Matched Code | **24.97%** (`1,127,340 / 4,515,160` bytes) |
+| Fuzzy Match | **49.48%** (`~2,234,282 / 4,515,160` bytes) |
+| Functions Matched | **46.3%** (`7,176 / 15,487`) |
+| Units Complete | `0 / 12` |
+
+### Unit Breakdown (`SLUS-21172`)
+
+| Unit | Code (bytes) | Matched % | Fuzzy % | Functions |
+| --- | ---: | ---: | ---: | ---: |
+| `main/cod` | 4,357,308 | 24.87% | 49.32% | 6,924 / 14,916 |
+| `main/gamespy/peer` | 59,632 | 35.81% | 69.31% | 127 / 261 |
+| `main/gamespy/chat` | 58,792 | 22.25% | 43.19% | 46 / 130 |
+| `main/gamespy/http` | 10,464 | 18.81% | 38.86% | 9 / 29 |
+| `main/gamespy/gp` | 8,536 | 4.50% | 35.68% | 2 / 18 |
+| `main/ovl_netgui_a` | 8,020 | 38.70% | 63.10% | 47 / 88 |
+| `main/gamespy/pinger` | 4,008 | 14.37% | 37.45% | 2 / 9 |
+| `main/gamespy/voice2` | 2,944 | 35.87% | 56.16% | 4 / 8 |
+| `main/gamespy/darray` | 1,968 | 88.62% | 93.63% | 12 / 13 |
+| `main/gamespy/serverbrowsing` | 1,832 | 0.00% | 21.26% | 0 / 5 |
+| `main/gamespy/gstats` | 872 | 27.52% | 54.62% | 2 / 6 |
+| `main/gamespy/hashtable` | 784 | 19.39% | 58.62% | 1 / 4 |
 <!-- progress:end -->
 
 ![Decompilation completion and function map](progress/decompdecomp-progress.svg)
@@ -87,7 +106,7 @@ This repository is part of a planned multi-game decompilation effort for the Con
 | --- | --- | --- | --- | --- | --- |
 | Conflict: Desert Storm | 2002 | PS2 | `SLUS-20355` | *Planned* | — |
 | Conflict: Desert Storm II | 2003 | PS2 | `SLUS-20689` | *Planned* | — |
-| **Conflict: Global Terror** | **2005** | **PS2** | **`SLUS-21172`** | **This repo** | **41.6%** |
+| **Conflict: Global Terror** | **2005** | **PS2** | **`SLUS-21172`** | **This repo** | **24.97% code / 46.3% funcs** |
 | Conflict: Vietnam | 2004 | PS2 | `SLUS-21045` | *Planned* | — |
 | Conflict: Denied Ops | 2008 | PS3/X360 | — | *Planned* | — |
 
