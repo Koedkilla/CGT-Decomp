@@ -1,39 +1,80 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct HNode {
+    struct HNode *next;
+    volatile s32 id;
+    s32 (*fn)(s32, s32, s32, s32);
+    s32 arg;
+} HNode;
 
-s32 func_0016AFC8();                     /* extern */
-void *func_0016CE98();                              /* extern */
-s32 func_00172020();                                /* extern */
+extern HNode *D_00F85280;
 
-s32 func_00171FD8(s32 arg0) {
-    void *temp_2;
+static inline void node_free(HNode *n) {
+    HNode *tmp = D_00F85280;
 
-    temp_2 = func_0016CE98();
-    if ((temp_2 != NULL) && (func_0016AFC8(temp_2, (*(s32 *)0x003315E8)) != 0)) {
-        if ((temp_2 + 0x9A8) != NULL) {
-            return func_00172020();
-        }
-        goto block_5;
+    D_00F85280 = n;
+    n->next = tmp;
+    n->id = 0;
+}
+
+s32 func_001B0818(s32 a0, s32 a1, s32 a2, HNode *node) {
+    s32 r;
+
+    r = node->fn(((s32)node << 4) | (a0 & 0xFE) | 1, a1, a2, node->arg);
+    if (r == 0) {
+        node_free(node);
+        return -1;
     }
-block_5:
-    return 0;
+    return r;
+}
+
+typedef struct NgObj {
+    u8 pad0[0x9A8];
+    s32 unk9A8;
+    u8 pad9AC[0x9D0 - 0x9AC];
+    u8 unk9D0[4];
+} NgObj;
+
+extern s32 D_003315E8;
+NgObj *func_0016CE98(s32 id);
+s32 func_0016AFC8(NgObj *obj, s32 arg);
+
+s32 func_001720A8(s32 id) {
+    NgObj *obj = func_0016CE98(id);
+    s32 *p;
+
+    if (obj == NULL || func_0016AFC8(obj, D_003315E8) == 0) {
+        return 0;
+    }
+    p = &obj->unk9A8;
+    if (p == NULL) {
+        return 0;
+    }
+    return *p != 0;
+}
+
+s32 func_00172040(s32 h, s32 id) {
+    NgObj *obj = func_0016CE98(id);
+    s32 *p;
+
+    if (obj == NULL || func_0016AFC8(obj, D_003315E8) == 0) {
+        return 0;
+    }
+    p = &obj->unk9A8;
+    if (p == NULL) {
+        return 0;
+    }
+    return *p == h;
+}
+
+s32 func_00171FD8(s32 h) {
+    NgObj *obj = func_0016CE98(h);
+    s32 *p;
+
+    if (obj == NULL || func_0016AFC8(obj, D_003315E8) == 0) {
+        return 0;
+    }
+    p = &obj->unk9A8;
+    if (p == NULL) {
+        return 0;
+    }
+    return *p == h;
 }

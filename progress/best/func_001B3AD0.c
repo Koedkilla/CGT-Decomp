@@ -1,26 +1,59 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef int s128 __attribute__((mode(TI)));
 
-M2C_UNK func_001B3B70(s32);                         /* extern */
+typedef struct Obj1064 {
+    u8 pad0[0x1064];
+    u8 *unk1064;
+} Obj1064;
 
-s32 func_001B3AD0(s32 arg0) {
-    s32 var_2;
+typedef struct Obj278 {
+    u8 pad0[0x10];
+    s128 unk10;
+    u8 pad20[0x254];
+    s32 unk274;
+    s32 unk278;
+} Obj278;
 
-    var_2 = 0x10;
-    do {
-        var_2 -= 1;
-    } while (var_2 != -1);
-    func_001B3B70(arg0);
-    return arg0;
+s32 func_001B3BC8(u8 *sub);
+void func_001B3270(u8 *sub, Obj1064 *owner);
+void func_001B3B70(void *obj);
+
+s32 func_001B39B0(Obj1064 *this) {
+    u8 *p = this->unk1064;
+
+    if (p != NULL) {
+        if (p + 0x10 != NULL) {
+            return func_001B3BC8(p + 0x10);
+        }
+    }
+    return 0;
+}
+
+void func_001B3978(Obj1064 *this) {
+    u8 *p = this->unk1064;
+
+    if (p != NULL) {
+        if (p + 0x10 != NULL) {
+            func_001B3270(p + 0x10, this);
+        }
+    }
+}
+
+void *func_001B3AD0(void *this) {
+    s32 i = 17;
+
+    while (--i != -1) {
+    }
+    func_001B3B70(this);
+    return this;
+}
+
+s32 func_001B3DA0(Obj278 *this, s128 *out) {
+    if (this->unk274 == 0) {
+        return 0;
+    }
+    if (this->unk278 != 0) {
+        *out = this->unk10;
+        return 1;
+    }
+    return 0;
 }

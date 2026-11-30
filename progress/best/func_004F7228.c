@@ -1,65 +1,135 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct DevInfo {
+    s32 type;                         /* +0x00 */
+    void *comm_entry;                 /* +0x04 */
+    void *rpc_entry;                  /* +0x08 */
+    s32 (*detach)(void *dev);         /* +0x0C */
+    s32 comm_prio;                    /* +0x10 */
+    s32 comm_stacksize;               /* +0x14 */
+    s32 rpc_prio;                     /* +0x18 */
+    s32 rpc_stacksize;                /* +0x1C */
+} DevInfo;
 
-extern M2C_UNK D_0080AFB0;
+typedef struct DevType {
+    struct DevType *next;             /* 0x00 */
+    DevInfo info;                     /* 0x04 */
+} DevType;
 
-s32 func_004F7228(M2C_UNK *arg0) {
-    M2C_UNK *temp_2;
-    M2C_UNK *var_3;
-    M2C_UNK *var_3_2;
-    s32 var_2;
-    s32 var_2_2;
-    s32 var_5;
+typedef struct Device {
+    struct Device *next;              /* 0x00 */
+    s32 id;                           /* 0x04 */
+    u8 pad8[0x9C - 0x8];
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    s32 unkA8;
+    s32 unkAC;
+    s32 unkB0;
+} Device;
 
-    var_5 = 0;
-loop_1:
-    if (var_5 <= 0x7FFFFFFE) {
-        var_3 = M2C_FIELD(&D_0080AFB0, M2C_UNK **, 0);
-        var_2 = 0x7FFFFFFF;
-        if (var_3 != NULL) {
-            var_2_2 = M2C_FIELD(var_3, s32 *, 4);
-loop_4:
-            if (var_5 == var_2_2) {
-                var_5 += 1;
-                goto loop_1;
-            }
-            var_3 = *var_3;
-            if (var_3 != NULL) {
-                var_2_2 = M2C_FIELD(var_3, s32 *, 4);
-                goto loop_4;
-            }
-            goto block_11;
+extern DevType *D_0080AFA8[];
+extern Device *D_0080AFB0[];
+extern char D_0061C638[];
+
+void func_00299800(void *p);
+void func_002A0890(s32 level, char *fmt, ...);
+s32 func_004F6DE0(s32 a, s32 b, s32 *out);
+s32 func_004F6E50(s32 a, s32 b, s32 *out);
+s32 func_004F6EC0(s32 n, s32 *out);
+s32 func_004F6F20(s32 n, s32 *out);
+
+s32 func_004F6F80(Device *dev) {
+    s32 v;
+    s32 ret;
+
+    if ((ret = func_004F6EC0(0x100, &v)) < 0) {
+        return ret;
+    }
+    dev->unk9C = v;
+    dev->unkA0 = v + 1;
+    if ((ret = func_004F6F20(0x100, &v)) < 0) {
+        return ret;
+    }
+    dev->unkA4 = v;
+    dev->unkA8 = v + 1;
+    if ((ret = func_004F6DE0(0x80000F80, -0x80, &v)) < 0) {
+        return ret;
+    }
+    dev->unkAC = v;
+    if ((ret = func_004F6E50(0x80000F80, -0x80, &v)) < 0) {
+        return ret;
+    }
+    dev->unkB0 = v;
+    return 0;
+}
+
+s32 func_004F7130(DevInfo *info) {
+    DevType *p;
+    DevType *q;
+
+    for (p = D_0080AFA8[0]; p != NULL; p = p->next) {
+        if (p->info.type == info->type) {
+            break;
         }
+    }
+    if (p == NULL) {
+        func_002A0890(7, D_0061C638, info->type);
+        return -28;
+    }
+    if (D_0080AFA8[0] == p) {
+        D_0080AFA8[0] = p->next;
     } else {
-block_11:
-        var_2 = 0x7FFFFFFF;
-    }
-    if (var_5 != var_2) {
-        M2C_FIELD(arg0, s32 *, 4) = var_5;
-        if (M2C_FIELD(&D_0080AFB0, M2C_UNK **, 0) != NULL) {
-            var_3_2 = M2C_FIELD(&D_0080AFB0, M2C_UNK **, 0);
-            do {
-                temp_2 = var_3_2;
-                var_3_2 = *temp_2;
-            } while (var_3_2 != NULL);
-            M2C_FIELD(arg0, M2C_UNK **, 0) = NULL;
-            *temp_2 = arg0;
-        } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0) = NULL;
-            M2C_FIELD(&D_0080AFB0, M2C_UNK **, -0x5050) = arg0;
+        for (q = D_0080AFA8[0]; q->next != p; q = q->next) {
         }
-        return 0;
+        q->next = q->next->next;
     }
-    return -0x1B;
+    func_00299800(p);
+    return 0;
+}
+
+s32 func_004F71F0(s32 id, Device **out) {
+    Device *p;
+
+    for (p = D_0080AFB0[0]; p != NULL; p = p->next) {
+        if (id == p->id) {
+            break;
+        }
+    }
+    if (p == NULL) {
+        return -28;
+    }
+    *out = p;
+    return 0;
+}
+
+s32 func_004F7228(Device *dev) {
+    s32 id;
+    Device *p;
+    Device *q;
+
+    for (id = 0; id < 0x7FFFFFFF; id++) {
+        for (q = D_0080AFB0[0]; q != NULL; q = q->next) {
+            if (id == q->id) {
+                goto next;
+            }
+        }
+        break;
+    next:
+        ;
+    }
+    if (id == 0x7FFFFFFF) {
+        return -27;
+    }
+    dev->id = id;
+    p = D_0080AFB0[0];
+    if (p == NULL) {
+        dev->next = NULL;
+        D_0080AFB0[0] = dev;
+    } else {
+        for (q = p; q != NULL; q = q->next) {
+            p = q;
+        }
+        dev->next = NULL;
+        p->next = dev;
+    }
+    return 0;
 }

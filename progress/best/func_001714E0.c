@@ -1,43 +1,98 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -Os -G0 -B/root/.cache/decompnet/toolchains/1bf1e43b28ef44c852a195e2/ee-gcc-2.96/ee/bin/, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Obj55F980 {
+    u8 pad0[0xD4];
+    s32 unkD4;
+    u8 padD8[0x200 - 0xD8];
+    s32 unk200;
+} Obj55F980;
 
-M2C_UNK func_00416E00(void *, u32, void *, M2C_UNK, u8, u8, void *); /* extern */
-extern void *D_0055F930;
+typedef struct Rec631938 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Rec631938;
 
-void func_001714E0(void) {
-    s32 var_2;
-    s32 var_2_2;
-    u32 var_6;
-    u8 temp_10;
-    u8 temp_9;
-    void *temp_2;
+typedef struct Elem150 {
+    s32 unk0;
+    s32 flags;
+    u8 pad8[0x150 - 8];
+} Elem150;
 
-    var_6 = 0;
-    temp_2 = M2C_FIELD(D_0055F930, void **, 0x2C);
-    temp_10 = M2C_FIELD(temp_2, u8 *, 4);
-    temp_9 = M2C_FIELD(temp_2, u8 *, 0xA1);
-    var_2 = temp_10 < 0U;
-    do {
-        var_2_2 = 0;
-        if (var_2 == 0) {
-            var_2_2 = ((s32) M2C_FIELD(((var_6 * 0x150) + M2C_FIELD(temp_2, s32 *, 8)), s32 *, 4) >> 1) & 1;
+typedef struct Sub55F930 {
+    u8 pad0[4];
+    u8 count;
+    u8 pad5[3];
+    Elem150 *elems;
+    u8 padC[0xA1 - 0xC];
+    u8 last;
+} Sub55F930;
+
+typedef struct Obj55F930 {
+    u8 pad0[0x2C];
+    Sub55F930 *sub;
+} Obj55F930;
+
+extern Obj55F930 *D_0055F930[];
+extern Obj55F980 *D_0055F980[];
+extern s32 D_00629040[];
+extern Rec631938 D_00631938;
+
+void func_004BD678(s32 arg0);
+void func_003E8CE8(Obj55F930 *arg0, s32 arg1);
+void func_00367848(s32 arg0);
+void func_00428E08(void);
+void func_0010A580(void);
+void func_001714E0(void);
+void func_003035F8(Obj55F980 *arg0);
+void func_00315C30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_001FC428(void);
+
+void func_00171C10(void)
+{
+    s32 *state = D_00629040;
+
+    func_004BD678(0);
+    func_003E8CE8(D_0055F930[0], 1);
+    func_00367848(0);
+    *state = 0;
+    func_00428E08();
+    func_0010A580();
+    func_001714E0();
+    func_003035F8(D_0055F980[0]);
+    D_00631938.unk0 = 1;
+    D_00631938.unk4 = 0;
+    D_00631938.unk8 = 0;
+    if (D_0055F980[0]->unk200 != 0) {
+        func_00315C30(D_0055F980[0]->unk200, D_0055F980[0]->unkD4, 0x4B, 0x4C, 4);
+    }
+    func_001FC428();
+}
+
+void func_00416E00(Sub55F930 *arg0, s32 arg1);
+
+static inline s32 Sub55F930_IsActive(Sub55F930 *s, u8 i)
+{
+    if (i > s->count) {
+        return 0;
+    }
+    return (s->elems[i].flags >> 1) & 1;
+}
+
+void func_001714E0(void)
+{
+    s32 buf[4];
+    Sub55F930 *s = D_0055F930[0]->sub;
+    u8 i;
+    s32 n;
+
+    i = 0;
+    while (i <= s->last) {
+        if (Sub55F930_IsActive(s, i)) {
+            if (D_0055F930[0]->sub->elems[i].flags & 0x800) {
+                i++;
+                continue;
+            }
         }
-        if (var_2_2 != 0) {
-
-        }
-        var_6 = (var_6 + 1) & 0xFF;
-        var_2 = temp_10 < var_6;
-    } while (temp_9 >= var_6);
-    func_00416E00(M2C_FIELD(D_0055F930, void **, 0x2C), var_6, temp_2, 0x150, temp_9, temp_10, D_0055F930);
+        i++;
+    }
+    func_00416E00(D_0055F930[0]->sub, n);
 }

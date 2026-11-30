@@ -1,91 +1,92 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+class Mode {
+public:
+    s32 type;           /* 0x00 */
+    u8 pad4[0x3C - 0x4];
+    /* vptr at 0x3C */
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual s32 Update();
+};
 
-static s32 m2c_sp[64];
-M2C_UNK func_00159020();                   /* extern */
-M2C_UNK func_0016D2E0();                            /* extern */
-M2C_UNK func_0016DC00();                            /* extern */
-s32 func_00181698();                                /* extern */
-s32 func_00282FC0();                    /* extern */
-M2C_UNK func_003E62B8();                 /* extern */
-M2C_UNK func_003E62D8();                         /* extern */
-M2C_UNK func_003E64D8();                /* extern */
-M2C_UNK func_003E74D8();                /* extern */
-M2C_UNK func_00428E08();                            /* extern */
-M2C_UNK func_004C4BA0();                         /* extern */
-extern void *D_00551FD4;
-extern s32 D_0055F930;
-extern s32 D_0055F988;
-extern s32 D_0055F98C;
-extern void *D_0055FA44;
-extern s32 D_00567C28;
-extern s32 D_00567C34;
-extern M2C_UNK D_00627098;
-extern M2C_UNK D_00627950;
+class Table {
+public:
+    u8 pad0[0x6C];
+    /* vptr at 0x6C */
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual s32 Set(s32 *key, s32 *val);
+};
+
+struct NetState {
+    u8 pad0[0x118];
+    s32 unk118;         /* 0x118 */
+};
+
+struct PlayerList {
+    u8 pad0[0x10];
+    u16 count;          /* 0x10 */
+};
+
+extern "C" {
+extern Mode *D_00551FD4[];
+extern s32 D_00567C28[];
+extern s32 D_00567C34[];
+extern s32 D_0055F930[];
+extern s32 D_0055F988[];
+extern s32 D_0055F98C[];
+extern Table *D_0055FA44[];
+extern NetState D_00627950;
+extern PlayerList D_00627098;
+
+void func_004C4BA0(s32);
+void func_00428E08(void);
+void func_00159020(NetState *);
+void func_003E62B8(s32);
+void func_003E64D8(s32, s32);
+void func_0016DC00(void);
+void func_003E62D8(s32);
+void func_003E74D8(s32, s32);
+void func_0016D2E0(void);
+s32 func_00181698(void);
+s32 func_00282FC0(s32, s32);
+void func_0016D378(void);
+}
 
 void func_0016D378(void) {
-    s32 sp4;
-    s32 temp_3;
-    s32 var_16;
-    s32 var_5;
-    void *temp_3_2;
-    void *temp_7;
+    Mode *m;
+    s32 i;
+    s32 key;
+    s32 val;
 
-    D_00567C28 = 0;
-    D_00567C34 = 0;
-    if (D_00551FD4 != NULL) {
-        temp_3 = M2C_FIELD(D_00551FD4, s32 *, 0);
-        if ((temp_3 == 3) || (temp_3 == 0)) {
-            temp_3_2 = M2C_FIELD(D_00551FD4, void **, 0x3C);
-            M2C_FIELD(temp_3_2, M2C_UNK (**)(void *, void *), 0x24)(D_00551FD4 + M2C_FIELD(temp_3_2, s16 *, 0x20), D_00551FD4);
-            if (M2C_FIELD(&D_00627950, s32 *, 0x118) == 1) {
-                func_004C4BA0(D_0055F988);
-                func_004C4BA0(D_0055F98C);
-                func_00428E08();
-                func_00159020(&D_00627950);
-            }
-        } else {
-            goto block_6;
+    m = D_00551FD4[0];
+    D_00567C28[0] = 0;
+    D_00567C34[0] = 0;
+    if (m != 0 && (m->type == 3 || m->type == 0)) {
+        m->Update();
+        if (D_00627950.unk118 == 1) {
+            func_004C4BA0(D_0055F988[0]);
+            func_004C4BA0(D_0055F98C[0]);
+            func_00428E08();
+            func_00159020(&D_00627950);
         }
     } else {
-block_6:
-        func_003E62B8(D_0055F930, D_00551FD4);
-        func_003E64D8(D_0055F930, 0);
+        func_003E62B8(D_0055F930[0]);
+        func_003E64D8(D_0055F930[0], 0);
         func_0016DC00();
-        func_003E62D8(D_0055F930);
-        func_003E74D8(D_0055F930, 1);
+        func_003E62D8(D_0055F930[0]);
+        func_003E74D8(D_0055F930[0], 1);
     }
     func_0016D2E0();
     if (func_00181698() == 1) {
-        var_16 = 0;
-        if (M2C_FIELD(&D_00627098, u16 *, 0x10) != 0) {
-            var_5 = 0;
-            do {
-                sp4 = func_00282FC0(0x18, var_5);
-                temp_7 = M2C_FIELD(D_0055FA44, void **, 0x6C);
-                var_16 += 1;
-                M2C_FIELD(temp_7, M2C_UNK (**)(void *, void *, s32 *, void *, s32), 0x3C)(D_0055FA44 + M2C_FIELD(temp_7, s16 *, 0x38), m2c_sp, &sp4, temp_7, var_16);
-                var_5 = var_16;
-            } while (var_16 < (s32) M2C_FIELD(&D_00627098, u16 *, 0x10));
+        for (i = 0; i < D_00627098.count; i++) {
+            val = func_00282FC0(0x18, i);
+            key = i;
+            D_0055FA44[0]->Set(&key, &val);
         }
     }
 }
