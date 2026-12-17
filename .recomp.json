@@ -1,15 +1,24 @@
 {
   "$schema": "https://recomp.fyi/schema/v1.json",
-  "name": "cgt-decomp",
-  "title": "Conflict: Global Terror",
-  "platform": "ps2",
-  "arch": "mips:r5900",
-  "compiler": "ee-gcc-2.95.3",
-  "versions": [
-    {
-      "id": "us",
-      "name": "NTSC-U (SLUS-21172)",
-      "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574"
-    }
-  ]
+  "game": "Conflict: Global Terror",
+  "wikidata": "Q2303948",
+  "system": "PS2",
+  "type": "decomp",
+  "status": "in-progress",
+  "approach": "Matching decompilation: C that compiles with ee-gcc 2.95.3 to the original code byte for byte, judged with decompdecomp; unmatched functions stay as assembly.",
+  "original": {
+    "region": "USA",
+    "revision": "v1.00",
+    "serial": "SLUS-21172",
+    "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574"
+  },
+  "launchers": [],
+  "maintainers": [
+    { "name": "Koedkilla", "link": "https://github.com/Koedkilla" }
+  ],
+  "help": ["matching functions"],
+  "links": [
+    { "label": "Progress on ByteMatch", "url": "https://bytematch.dev/Koedkilla/CGT-Decomp" }
+  ],
+  "notes": "Community decompilation of Conflict: Global Terror, the first repository planned for the Conflict series. Covers the main executable and the ovl_netgui_a overlay, including the GameSpy networking code. Progress is tracked on ByteMatch (bytematch.dev)."
 }
