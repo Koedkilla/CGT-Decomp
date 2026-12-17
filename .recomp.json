@@ -6,12 +6,10 @@
   "type": "decomp",
   "status": "in-progress",
   "approach": "Matching decompilation: C that compiles with ee-gcc 2.95.3 to the original code byte for byte, judged with decompdecomp; unmatched functions stay as assembly.",
-  "original": {
-    "region": "USA",
-    "revision": "v1.00",
-    "serial": "SLUS-21172",
-    "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574"
-  },
+  "original": [
+    {"region": "USA", "serial": "SLUS-21172", "sha1": "edc9e5ac46f74a10a30e27889b1d2d0a3889b574"},
+    {"region": "Europe", "serial": "SLES-52573"}
+  ],
   "launchers": [],
   "maintainers": [
     { "name": "Koedkilla", "link": "https://github.com/Koedkilla" }
