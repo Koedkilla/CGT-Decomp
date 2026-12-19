@@ -1,31 +1,20 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_001F8FA0();                                /* extern */
-M2C_UNK func_00398780(s32);                         /* extern */
-extern void *D_0055F988;
-
-void func_002125E0(void *arg0) {
-    s32 temp_3;
-
-    if ((func_001F8FA0() != 1) && (M2C_FIELD(arg0, s64 *, 0x1378) & (0x8000 << 0x24))) {
-        func_00398780(M2C_FIELD(arg0, s32 *, 0x48C));
-        M2C_FIELD(arg0, s32 *, 0x12F4) = 0;
-        M2C_FIELD(arg0, s64 *, 0x1378) = (s64) (M2C_FIELD(arg0, s64 *, 0x1378) & ((((((0xFFF7 << 0x10) | 0xFFFF) << 0x10) | 0xFFFF) << 0x10) | 0xFFFF) & ((0xBFFFFFFF << 7) | 0x7F));
-        temp_3 = M2C_FIELD(D_0055F988, s32 *, 0x14);
-        if ((u32) (temp_3 - M2C_FIELD(arg0, s32 *, 0xD70)) < 0xBB9U) {
-            M2C_FIELD(arg0, s32 *, 0xD70) = (s32) (temp_3 - 0xBB9);
-        }
-    }
+typedef struct {
+    unsigned char pad0[0x48C]; s32 handle;
+    unsigned char pad490[0x8E0]; s32 time;
+    unsigned char padD74[0x580]; s32 field12F4;
+    unsigned char pad12F8[0x80]; unsigned long flags;
+} State125E0;
+extern u32 D_0055F988[3];
+s32 func_001F8FA0(void);
+void func_00398780(s32);
+void func_002125E0(State125E0 *state) {
+    s32 now;
+    if (func_001F8FA0() == 1) return;
+    if ((state->flags & (1UL << 51)) == 0) return;
+    func_00398780(state->handle);
+    state->field12F4 = 0;
+    state->flags &= ~(1UL << 51);
+    state->flags &= ~(1UL << 37);
+    now = ((s32 *)(unsigned long)D_0055F988[0])[5];
+    if ((u32)(now - state->time) < 0xBB9U) state->time = now - 0xBB9;
 }

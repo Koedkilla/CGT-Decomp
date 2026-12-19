@@ -1,29 +1,31 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -Os -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-M2C_UNK func_003543E8(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_0043BC20(void *);                      /* extern */
-M2C_UNK func_0043BD60(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_006107F8;
-extern M2C_UNK D_00610840;
-
-void func_0043BF10(void *arg0) {
-    if (arg0 == NULL) {
-        func_003543E8(&D_006107F8, 0x416, &D_00610840);
-    }
-    func_0043BD60(arg0, -1);
-    if ((M2C_FIELD(arg0, s32 *, 0x1F08) != 0) && (M2C_FIELD(arg0, s32 *, 0x1824) == 0)) {
-        func_0043BC20(arg0);
-    }
+typedef struct PeerConnection {
+    void *chat;
+    char nick[0x40];
+    s32 connecting;
+    s32 connected;
+    u8 pad4C[0x14];
+    char title[0xA50];
+    s32 unkAB0;
+    void *players;
+    s32 numPlayers[3];
+    u8 padAC4[0x30];
+    char unkAF4[0xD30];
+    s32 callbackDepth;
+    s32 away;
+    char awayReason[0x6D8];
+    s32 disconnect;
+    s32 shutdown;
+} PeerConnection;
+extern char D_006107F8[];
+extern char D_00610840[];
+void func_003543E8(char *, s32, char *);
+void func_0043BD60(PeerConnection *, s32);
+void func_0043BC20(PeerConnection *);
+void func_0043BF10(PeerConnection *peer) {
+    if (!peer)
+        func_003543E8(D_006107F8, 0x416, D_00610840);
+    func_0043BD60(peer, -1);
+    if (peer->shutdown != 0 && peer->callbackDepth == 0)
+        func_0043BC20(peer);
 }

@@ -1,3 +1,6 @@
+/* identical to func_001734B0 in SLUS-21045 VN (matched), with its names changed by decompdecomp */
+/* identical to func_001A16C0 in SLUS-21172 CGT PS2 (matched), with its names changed by decompdecomp */
+s32 D_0055F9C0;
 typedef struct {
     s16 delta;
     s16 index;

@@ -1,90 +1,82 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C, unk20;
+} ChatParams;
+typedef struct {
+    s32 unk0[8];
+    ChatParams *params;
+    s32 numParams;
+} ChatCall;
+extern const char D_00614DF0[];
+extern const char D_00615360[];
+void func_003543E8(const char *, s32, const char *);
+void gs_chat_004610f0(void *, s32, s32, s32);
+void func_004C7374(void *, s32, s32);
+ChatParams *gs_chat_00461558(void *, s32, void *);
+s32 func_004C755C(s32, s32);
+void gs_chat_00461908(void *, ChatParams *, s32 *);
+void gs_chat_0045d238(void *, s32, s32, s32 *, s32, s32, s32, s32);
+void gs_chat_00464f00(void *ctx, ChatCall *call) {
+    s32 params[9];
+    ChatParams *result;
+    void *savedCtx;
+    s32 msg14, msg8, msgC, msg4;
+    s32 flags;
+    s32 args6[4];
+    s32 args10[4];
+    s32 args11[5];
 
-static s32 m2c_sp[64];
-M2C_UNK func_003543E8(); /* extern */
-M2C_UNK func_0045D238(); /* extern */
-M2C_UNK func_004610F0();          /* extern */
-void *func_00461558(); /* extern */
-M2C_UNK func_00461908();          /* extern */
-M2C_UNK func_004C7374();    /* extern */
-s32 func_004C755C();                    /* extern */
-extern M2C_UNK D_00614DF0;
-extern M2C_UNK D_00615360;
+    if (call->numParams == 8) {
+        savedCtx = ctx;
+    } else {
+        savedCtx = ctx;
+        func_003543E8(D_00614DF0, 0xAA2, D_00615360);
+    }
+    if (call->numParams != 8)
+        return;
 
-void func_00464F00(s32 arg0, void *arg1) {
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    s32 sp3C;
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
-    s32 sp4C;
-    s32 sp50;
-    s32 sp54;
-    s32 sp58;
-    s32 sp5C;
-    s32 sp60;
-    s32 temp_16;
-    s32 temp_16_2;
-    s32 temp_18;
-    s32 temp_19;
-    s32 temp_20;
-    s32 temp_21;
-    s32 temp_2_3;
-    void *temp_2;
-    void *temp_2_2;
+    msg14 = call->params->unk14;
+    msg8 = call->params->unk8;
+    msgC = call->params->unkC;
+    msg4 = call->params->unk4;
+    gs_chat_004610f0(savedCtx, msg14, msg8, msgC);
+    func_004C7374(params, 0, 0x24);
+    params[0] = 6;
+    params[1] = msg14;
+    params[2] = msg4;
+    params[3] = 10;
+    params[4] = msg14;
+    params[6] = 11;
+    params[7] = msg4;
+    result = gs_chat_00461558(savedCtx, 3, params);
+    if (result == 0)
+        return;
 
-    if (((M2C_FIELD(arg1, s32 *, 0x24) == 8) || (func_003543E8(&D_00614DF0, 0xAA2, &D_00615360), (M2C_FIELD(arg1, s32 *, 0x24) == 8))) && (temp_2 = M2C_FIELD(arg1, void **, 0x20), temp_18 = M2C_FIELD(temp_2, s32 *, 0x14), temp_20 = M2C_FIELD(temp_2, s32 *, 8), temp_21 = M2C_FIELD(temp_2, s32 *, 0xC), temp_19 = M2C_FIELD(temp_2, s32 *, 4), func_004610F0(arg0, temp_18, temp_20, temp_21), func_004C7374(m2c_sp, 0, 0x24), temp_2_2 = func_00461558(arg0, 3, m2c_sp, 6, temp_18, temp_19, 0xA, temp_18, 0xB, temp_19), (temp_2_2 != NULL))) {
-        temp_2_3 = M2C_FIELD(temp_2_2, s32 *, 0);
-        switch (temp_2_3) {                         /* irregular */
-        case 6:
-            temp_16 = (func_004C755C(M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), s32 *, 0x18), 0x40) == 0) ? 0 : 2;
-            temp_16_2 = (func_004C755C(M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), s32 *, 0x18), 0x2B) != 0) ? (temp_16 | 1) : temp_16;
-            sp30 = 1;
-            sp34 = temp_19;
-            sp38 = temp_18;
-            sp3C = temp_16_2;
-            func_00461908(arg0, temp_2_2, &sp30);
-            break;
-        case 10:
-            sp44 = temp_18;
-            sp40 = 1;
-            sp48 = temp_20;
-            sp4C = temp_21;
-            func_0045D238(arg0, 0x15, M2C_FIELD(temp_2_2, s32 *, 0x10), &sp40, M2C_FIELD(temp_2_2, s32 *, 0x18), M2C_FIELD(temp_2_2, s32 *, 0x20), 0, 0x10);
-            M2C_FIELD(temp_2_2, s32 *, 0x10) = 0;
-            break;
-        case 11:
-            if (M2C_FIELD(temp_2_2, s32 *, 0x10) != 0) {
-                sp50 = 1;
-                sp58 = temp_18;
-                sp54 = M2C_FIELD(temp_2_2, s32 *, 8);
-                sp5C = temp_20;
-                sp60 = temp_21;
-                func_0045D238(arg0, 0x16, M2C_FIELD(temp_2_2, s32 *, 0x10), &sp50, M2C_FIELD(temp_2_2, s32 *, 0x18), M2C_FIELD(temp_2_2, s32 *, 0x20), 0, 0x14);
-            }
-            break;
-        }
+    if (result->unk0 == 6) {
+        flags = (func_004C755C(call->params->unk18, 0x40) != 0) ? 2 : 0;
+        if (func_004C755C(call->params->unk18, 0x2B) != 0)
+            flags |= 1;
+        args6[0] = 1;
+        args6[1] = msg4;
+        args6[2] = msg14;
+        args6[3] = flags;
+        gs_chat_00461908(savedCtx, result, args6);
+        return;
+    }
+    if (result->unk0 == 10) {
+        args10[0] = 1;
+        args10[1] = msg14;
+        args10[2] = msg8;
+        args10[3] = msgC;
+        gs_chat_0045d238(savedCtx, 0x15, result->unk10, args10, result->unk18, result->unk20, 0, 0x10);
+        result->unk10 = 0;
+        return;
+    }
+    if (result->unk0 == 11 && result->unk10 != 0) {
+        args11[0] = 1;
+        args11[1] = result->unk8;
+        args11[2] = msg14;
+        args11[3] = msg8;
+        args11[4] = msgC;
+        gs_chat_0045d238(savedCtx, 0x16, result->unk10, args11, result->unk18, result->unk20, 0, 0x14);
     }
 }

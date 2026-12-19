@@ -1,0 +1,1 @@
+typedef struct { s16 delta; s16 index; void *pfn; } VtEntry; typedef struct { u8 pad[0x214]; VtEntry *vtbl; } NetMgr; extern NetMgr *D_005627C8; void func_00181880(void) { NetMgr *n=D_005627C8; VtEntry *e=&n->vtbl[65]; ((void (*)(void *))e->pfn)((u8 *)n+e->delta); }

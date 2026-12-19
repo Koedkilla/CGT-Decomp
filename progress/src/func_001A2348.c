@@ -1,3 +1,6 @@
+/* identical to func_001741D8 in SLUS-21045 VN (matched), with its names changed by decompdecomp */
+/* identical to func_001A2348 in SLUS-21172 CGT PS2 (matched), with its names changed by decompdecomp */
+s32 D_0055F9C0;
 /* machine draft (m2c) for ee-gcc-2.95.3 -Os -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

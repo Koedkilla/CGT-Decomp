@@ -1,46 +1,55 @@
-s32 func_001AEBE8(void); /* DI */
-s32 func_001AEC38(void); /* EI */
-void func_001A5950(volatile s32 *flag, unsigned long *val); /* SetVSyncFlag */
+typedef struct { u8 pad0[0x4EC]; s32 unk4EC; u8 pad4F0[0x128]; s32 unk618; } NgObj17E;
 
-unsigned long func_001A5B00(void)
+void func_0017E720(NgObj17E *self)
 {
-    volatile s32 flag;
-    unsigned long val;
-    s32 oldi;
+    u8 *dst;
+    u8 *src;
+    s32 i;
 
-    flag = 0;
-    func_001A5950(&flag, &val);
-    oldi = func_001AEBE8();
-    *(volatile u32 *)0x1000F000 = 4;
-    if (oldi) {
-        func_001AEC38();
+    dst = (u8 *)self + self->unk4EC * 0x170 + 0xBA0;
+    for (i = 0, src = (u8 *)self; i < 4; i++) {
+        u8 *e = dst + i * 0x30;
+        e[0x90] = src[0x5C0];
+        e[0x91] = src[0x5C1];
+        e[0x92] = src[0x5C2];
+        e[0x93] = self->unk618 * src[0x5C3] / 255;
+        src += 4;
     }
-    while (!(*(volatile u32 *)0x1000F000 & 4) && flag == 0) {
-    }
-    oldi = func_001AEBE8();
-    *(volatile u32 *)0x1000F000 = 4;
-    if (oldi) {
-        func_001AEC38();
-    }
-    return val;
 }
 
-void func_001A5A70(void)
-{
-    s32 oldi;
+typedef struct _Bigint {
+    struct _Bigint *_next;
+    s32 _k, _maxwds, _sign, _wds;
+    u32 _x[1];
+} _Bigint;
 
-    oldi = func_001AEBE8();
-    *(volatile u32 *)0x1000F000 = 4;
-    if (oldi) {
-        func_001AEC38();
+_Bigint *func_001A40C0(void *ptr, s32 k); /* Balloc */
+
+_Bigint *func_001A4528(void *ptr, s32 i)
+{
+    _Bigint *b;
+
+    b = func_001A40C0(ptr, 1);
+    b->_x[0] = i;
+    b->_wds = 1;
+    return b;
+}
+
+extern double D_0037ED58[];
+double ovl_netgui_a_func_001B3A38(double a, double b); /* __muldf3 */
+
+double func_001A5058(s32 dig)
+{
+    double v = 1.0;
+
+    if (dig < 24) {
+        return D_0037ED58[dig];
     }
-    while (!(*(volatile u32 *)0x1000F000 & 4)) {
+    while (dig > 0) {
+        v = ovl_netgui_a_func_001B3A38(v, 10.0);
+        dig--;
     }
-    oldi = func_001AEBE8();
-    *(volatile u32 *)0x1000F000 = 4;
-    if (oldi) {
-        func_001AEC38();
-    }
+    return v;
 }
 
 struct malloc_chunk {
@@ -93,21 +102,4 @@ void *func_001A50C8(void *reent, u32 n, u32 elem_size)
         }
         return mem;
     }
-}
-
-extern double D_0037ED58[];
-double ovl_netgui_a_func_001B3A38(double a, double b); /* __muldf3 */
-
-double func_001A5058(s32 dig)
-{
-    double v = 1.0;
-
-    if (dig < 24) {
-        return D_0037ED58[dig];
-    }
-    while (dig > 0) {
-        v = ovl_netgui_a_func_001B3A38(v, 10.0);
-        dig--;
-    }
-    return v;
 }

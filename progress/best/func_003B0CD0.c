@@ -1,42 +1,33 @@
-typedef struct {
-    u8 pad0[0x160];
-    f32 speed;                 /* 0x160 */
-} SpinSrc;
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-typedef struct {
-    u8 pad0[0x40];
-    SpinSrc *src;              /* 0x40 */
-    u8 pad44[0xC];
-    f32 unk50;                 /* 0x50 */
-    s32 unk54;                 /* 0x54 */
-} SpinTemplate;
+M2C_UNK func_004C1118(void *, f32);                 /* extern */
 
-typedef struct {
-    u8 pad0[0x10];
-    u8 unk10[0x40];            /* 0x10 */
-    SpinSrc *src;              /* 0x50 */
-    f32 unk54;                 /* 0x54 */
-    f32 angle;                 /* 0x58 */
-    s32 unk5C;                 /* 0x5C */
-} SpinNode;
+void func_003B0CD0(void *arg0, f32 fparg0) {
+    f32 temp_f1;
+    f32 var_f0;
 
-void func_004C1118(void *, f32);
-void func_003AFCA0(void *, void *);
-
-void func_003B0CD0(SpinNode *sn, f32 dt) {
-    sn->angle += sn->src->speed * dt / sn->unk54;
-    if (sn->angle > 3.1415927f) {
-        sn->angle -= 6.2831855f;
-    } else if (sn->angle < -3.1415927f) {
-        sn->angle += 6.2831855f;
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0x58) + ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), f32 *, 0x160) * fparg0) / M2C_FIELD(arg0, f32 *, 0x54));
+    M2C_FIELD(arg0, f32 *, 0x58) = temp_f1;
+    if (temp_f1 > 3.1415927f) {
+        var_f0 = temp_f1 - 6.2831855f;
+        goto block_4;
     }
-    func_004C1118(sn->unk10, sn->angle);
-}
-
-void func_003B0C60(SpinNode *sn, SpinTemplate *tmpl) {
-    func_003AFCA0(sn, tmpl);
-    sn->src = tmpl->src;
-    sn->unk54 = tmpl->unk50;
-    sn->unk5C = tmpl->unk54;
-    sn->angle = 0;
+    if (temp_f1 < -3.1415927f) {
+        var_f0 = temp_f1 + 6.2831855f;
+block_4:
+        M2C_FIELD(arg0, f32 *, 0x58) = var_f0;
+    }
+    func_004C1118(arg0 + 0x10, M2C_FIELD(arg0, f32 *, 0x58));
 }

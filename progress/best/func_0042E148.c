@@ -1,4 +1,4 @@
-/* machine draft (m2c), tried by autopilot */
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s64 func_00297150(s32, s32, s32, M2C_UNK);          /* extern */
 s32 *func_002C6BD0();                               /* extern */
-M2C_UNK func_0042EA30(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_00435E80(s32, M2C_UNK *, void *);      /* extern */
 M2C_UNK func_00436360(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK gs_gp_0042ea30(s32, M2C_UNK, M2C_UNK);      /* extern */
 extern M2C_UNK D_0060E590;
 extern M2C_UNK D_0060E5B8;
 
@@ -36,7 +36,7 @@ s32 func_0042E148(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, 
             }
 block_8:
             func_00436360(arg0, 5, &D_0060E590);
-            func_0042EA30(arg0, 3, 0);
+            gs_gp_0042ea30(arg0, 3, 0);
             return 3;
         }
         *arg5 = 0;

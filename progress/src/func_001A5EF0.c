@@ -1,4 +1,4 @@
-/* machine draft (m2c), tried by autopilot */
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,7 +14,6 @@ typedef s32 M2C_UNK32;
 
 void *func_003192A0(s32, s32);                      /* extern */
 M2C_UNK func_004819C0(s32, f32);                    /* extern */
-extern s32 D_0055F9C0;
 
 void func_001A5EF0(s32 arg0, f32 fparg0) {
     s32 temp_4;

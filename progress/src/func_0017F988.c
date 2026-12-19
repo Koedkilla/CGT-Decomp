@@ -1,4 +1,3 @@
-/* identical to func_001737D8 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ee-gcc-2.9-991111 -Os -G0 -B/root/.cache/decompnet/toolchains/1bf1e43b28ef44c852a195e2/ee-gcc-2.96/ee/bin/, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+M2C_UNK func_00180200(s32);                         /* extern */
 M2C_UNK func_00180398(s32);                         /* extern */
 M2C_UNK func_00180DD0(s32);                         /* extern */
-M2C_UNK func_00180200(s32);                         /* extern */
 extern M2C_UNK func_00332C90;
 
 void func_0017F988(s32 arg0) {

@@ -1,44 +1,31 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-void func_00242F00(void *arg0, s32 arg1) {
-    s32 var_8;
-    u16 temp_2;
-    u16 temp_2_2;
-    u16 temp_7;
-    void *temp_3;
-    void *temp_4;
-
-    var_8 = 0;
-    temp_4 = M2C_FIELD(arg0, void **, 0x20);
-    if (M2C_FIELD(temp_4, s32 *, 0) == 5) {
-        var_8 = M2C_FIELD(temp_4, s32 *, 0xEC) == 9;
-    }
-    temp_7 = (var_8 != 0) ? 1U : M2C_FIELD(temp_4, u16 *, 0xB0);
-    temp_2 = M2C_FIELD(arg0, u16 *, 0x88) + arg1;
-    M2C_FIELD(arg0, u16 *, 0x88) = temp_2;
-    if ((u32) (temp_2 & 0xFFFF) >= temp_7) {
+#define FIELD(p, t, o) (*(t *)((u8 *)(p) + (o)))
+void func_00242F00(void *arg0, s32 delta)
+{
+    void *self = arg0;
+    void *entry = FIELD(self, void *, 0x20);
+    s32 flag = 0;
+    u16 step = FIELD(entry, u16, 0xB0);
+    if (FIELD(entry, s32, 0) == 5)
+        flag = (FIELD(entry, s32, 0xEC) == 9);
+    if (flag != 0) step = 1;
+    FIELD(self, u16, 0x88) = FIELD(self, u16, 0x88) + delta;
+    if (FIELD(self, u16, 0x88) >= step) {
         do {
-            if ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0) == 8) == 1) {
-                temp_3 = M2C_FIELD(arg0, void **, 0x68);
-                if (temp_3 != NULL) {
-                    M2C_FIELD(temp_3, u16 *, 0x11E4) = (u16) (M2C_FIELD(temp_3, u16 *, 0x11E4) + temp_7);
+            s32 isType8 = (FIELD(FIELD(self, void *, 0x20), s32, 0) == 8);
+            if (isType8 == 1) {
+                void *child = FIELD(self, void *, 0x68);
+                if (child != NULL) {
+                    s32 value = FIELD(child, u16, 0x11E4);
+                    value = value + step;
+                    FIELD(child, u16, 0x11E4) = value;
                 }
             }
-            temp_2_2 = M2C_FIELD(arg0, u16 *, 0x88) - temp_7;
-            M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) + temp_7);
-            M2C_FIELD(arg0, u16 *, 0x88) = temp_2_2;
-        } while ((u32) (temp_2_2 & 0xFFFF) >= temp_7);
+            {
+                s32 nextCount = FIELD(self, u16, 0x88) - step;
+                FIELD(self, s32, 0x54) += step;
+                FIELD(self, u16, 0x88) = nextCount;
+            }
+        } while (FIELD(self, u16, 0x88) >= step);
     }
 }

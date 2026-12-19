@@ -1,4 +1,4 @@
-/* machine draft (m2c), tried by autopilot */
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_0044B0D0(s32);                            /* extern */
+s32 *gs_darray_0044b0d0(s32);                       /* extern */
 extern void *D_00569108;
 
 s32 func_00438408(void *arg0, s32 arg1) {
@@ -27,5 +27,5 @@ s32 func_00438408(void *arg0, s32 arg1) {
         goto block_4;
     }
 block_4:
-    return *func_0044B0D0(M2C_FIELD(var_4, s32 *, 0x1C));
+    return *gs_darray_0044b0d0(M2C_FIELD(var_4, s32 *, 0x1C));
 }

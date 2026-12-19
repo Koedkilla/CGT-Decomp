@@ -1,48 +1,57 @@
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-} Rec28;
+/* identical to func_0030FEF0 (matched), with its names changed by decompdecomp */
+typedef struct { u8 count; u8 pad1[3]; void *entries; u8 pad8[0x28]; u8 flags; s32 current; void *vtable; } FogSet;
+extern s32 D_005E0198[];
+void func_0030FED0(FogSet *, u8, s32);
+void func_0030FE10(FogSet *);
+FogSet *func_0054CF08(FogSet *self) {
+    self->vtable = D_005E0198; self->entries = 0; self->flags = 0;
+    func_0030FED0(self, 0, 2); func_0030FE10(self);
+    self->current = -2; return self;
+}
 
-typedef struct {
-    s32 refcount;     /* 0x00 */
-    s32 count;        /* 0x04 */
-    Rec28 entries[8]; /* 0x08 */
-} RecList;
-
-extern RecList D_0065E680;
 extern u8 D_00653390[];
-
 void func_0054CF08(void *);
-
-void func_003AF6B8(s32 arg0, s32 arg1) {
-    if (arg1 == 0xFFFF) {
-        if (arg0 != 0) {
-            func_0054CF08(D_00653390);
-        }
+void func_003AF6B8(s32 ok, s32 id) {
+    if (id == 0xFFFF) {
+        if (ok != 0) func_0054CF08(D_00653390);
     }
 }
 
-void func_003AF748(Rec28 *src) {
-    RecList *list = &D_0065E680;
-    Rec28 *dst = &list->entries[list->count];
-    dst->unkC = src->unkC;
-    dst->unk8 = src->unk8;
-    dst->unk10 = src->unk10;
-    dst->unk14 = src->unk14;
-    dst->unk8 = src->unk8;
-    dst->unk1C = src->unk1C;
-    dst->unk24 = src->unk24;
-    dst->unk18 = src->unk18;
-    dst->unk20 = src->unk20;
-    dst->unk0 = src->unk0;
-    dst->unk4 = src->unk4;
-    list->count++;
+void func_0030EE60(void *);
+s32 func_004BD430(s32, s32, s32);
+extern s32 D_0057A6E4;
+typedef struct { void *ptr; s32 count; s32 unk8; s32 unkC; } EE00Obj;
+s32 func_0030EE00(EE00Obj *arg0) {
+    arg0->ptr = (void *)func_004BD430(D_0057A6E4, arg0->count * 0x60, 4);
+    func_0030EE60(arg0);
+    return arg0->ptr != 0;
+}
+
+void func_005497E8(void *);
+void func_005497F0(void *);
+void func_005497F8(void *, f32 *);
+extern u8 D_0063CAC0[];
+extern u8 D_0063CB60[];
+extern f32 D_0063CB90[];
+extern f32 D_0063CBB4;
+extern u8 D_0063CBC0[];
+void func_0030EB70(s32 arg0, s32 arg1) {
+    u8 *ptr;
+    s32 n;
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        n = 1;
+        ptr = D_0063CAC0;
+        do {
+            n -= 1;
+            func_005497E8(ptr);
+            ptr += 0x50;
+        } while (n != -1);
+        func_005497F0(D_0063CB60);
+        D_0063CB90[0] = 0.9f;
+        D_0063CB90[2] = 0.4f;
+        D_0063CBB4 = -1.0f;
+        D_0063CB90[3] = 1.0f;
+        D_0063CB90[1] = 0.7f;
+        func_005497F8(D_0063CBC0, &D_0063CBB4);
+    }
 }

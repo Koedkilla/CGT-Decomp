@@ -1,5 +1,7 @@
+/* identical to func_00505FE0 (matched), with its names changed by decompdecomp */
+/* identical to func_00505FB8 (matched), with its names changed by decompdecomp */
 void *func_004C71CC(void *dst, void *src, s32 n);
-void *func_004C7374(void *p, s32 c, s32 n);
+void *func_004C71CC(void *p, s32 c, s32 n);
 void *func_004CA198(s32 size);
 
 void func_00505FB8(void *self, void *dst, void *src, s32 n) {
@@ -19,7 +21,7 @@ void *func_00505ED8(s32 type) {
     }
     p = func_004CA198(size);
     if (p != NULL) {
-        func_004C7374(p, 0, size);
+        func_004C71CC(p, 0, size);
     }
     return p;
 }
@@ -34,5 +36,5 @@ s32 func_00505DF0(s32 arg0, u8 *obj, s32 *outA, s32 *outB) {
 }
 
 void func_00505C50(void *p) {
-    func_004C7374(p, 0, 0xB8);
+    func_004C71CC(p, 0, 0xB8);
 }

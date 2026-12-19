@@ -1,38 +1,69 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-static s32 m2c_sp[64];
-M2C_UNK func_00128568();           /* extern */
-M2C_UNK func_001294B8(); /* extern */
-M2C_UNK func_0016C7F8(); /* extern */
-extern M2C_UNK func_00325060;
+extern s32 D_00F54F94;
+extern s32 D_00F54F98;
+extern s32 D_00F54F8C;
+extern s32 D_00F54F58;
+extern void (*D_00F54F5C)(s32);
+extern char func_00325060[];
 
-void func_00136A78(void *arg1) {
-    M2C_UNK sp40;
-    M2C_UNK sp50;
-    void *temp_16;
+void func_0016CB38(s32, s32 *, s32 *);
+void func_0016C7F8(s32, void *, s32, ...);
+void func_00128568(void *, void *);
+void func_001294B8(void *, void *, void *, s32, s32);
+void func_00135E70(void);
+void func_001722A8(s32);
 
-    temp_16 = &func_00325060 + 0xC0;
-    func_00128568(&sp50, temp_16);
-    func_001294B8(&sp40, temp_16, &sp50, M2C_FIELD(arg1, s32 *, 0x1C), M2C_FIELD(arg1, s32 *, 0xC));
-    func_0016C7F8(*(s32 *)0xF54F8C, m2c_sp, 2, 0x61, (s64) &sp40, 0x5C, (s64) &sp40);
+void func_00136958(s32 arg0) {
+    struct {
+        u8 scratch[0xA0];
+        s32 result0;
+        s32 result1;
+    } locals;
+
+    func_0016CB38(arg0, &locals.result0, &locals.result1);
+    func_0016C7F8(D_00F54F94, &locals, 1, 13, (s64)(locals.result0 - 0x10));
+    func_0016C7F8(D_00F54F98, &locals, 2, 13, (s64)locals.result0, 15, (s64)(locals.result1 - 0x18));
+}
+
+typedef struct {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0xC];
+    s32 unk1C;
+} S_NetArg;
+
+void func_001369E0(s32 arg0, S_NetArg *arg1) {
+    struct {
+        u8 scratch[0x40];
+        u8 out40[0x10];
+        u8 out50[0x10];
+    } locals;
+    void *resource = &func_00325060[0xC0];
+
+    func_00128568(locals.out50, resource);
+    func_001294B8(locals.out40, locals.out50, resource, arg1->unk1C, arg1->unkC);
+    func_0016C7F8(D_00F54F8C, &locals, 2, 0x61, (s64)locals.out40, 0x5C, (s64)locals.out40);
+}
+
+void func_00136A78(s32 arg0, S_NetArg *arg1) {
+    struct {
+        u8 scratch[0x40];
+        u8 out40[0x10];
+        u8 out50[0x10];
+    } locals;
+    void *resource = &func_00325060[0xC0];
+
+    func_00128568(locals.out50, resource);
+    func_001294B8(locals.out40, resource, locals.out50, arg1->unk1C, arg1->unkC);
+    func_0016C7F8(D_00F54F8C, &locals, 2, 0x61, (s64)locals.out40, 0x5C, (s64)locals.out40);
+}
+
+void func_00136F68(s32 arg0, long arg1) {
+    if (D_00F54F58 == 0) {
+        func_00135E70();
+        func_001722A8(arg0);
+        if (D_00F54F5C != 0) {
+            D_00F54F5C((s32)arg1);
+        }
+    }
 }

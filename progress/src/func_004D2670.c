@@ -1,132 +1,106 @@
 /* identical to func_001A4528 (matched), with its names changed by decompdecomp */
-typedef struct Bigint {
-    struct Bigint *next;
-    s32 k;
-    s32 maxwds;
-    s32 sign;
-    s32 wds;
-    u32 x[1];
-} Bigint;
+typedef struct { u8 pad0[0x4EC]; s32 unk4EC; u8 pad4F0[0x128]; s32 unk618; } NgObj17E;
 
-typedef struct {
-    s32 errno_;
-} Reent;
-
-Bigint *func_004D2208(Reent *ptr, s32 k);
-
-s32 func_001A3D38(Reent *ptr, char *mode, s32 *optr)
+void func_0017E720(NgObj17E *self)
 {
-    s32 ret;
-    s32 m;
-    s32 o;
+    u8 *dst;
+    u8 *src;
+    s32 i;
 
-    switch (mode[0]) {
-    case 'r':
-        ret = 4;
-        m = 0;
-        o = 0;
-        break;
-    case 'w':
-        ret = 8;
-        m = 1;
-        o = 0x600;
-        break;
-    case 'a':
-        ret = 0x108;
-        m = 1;
-        o = 0x208;
-        break;
-    default:
-        ptr->errno_ = 0x16;
-        return 0;
+    dst = (u8 *)self + self->unk4EC * 0x170 + 0xBA0;
+    for (i = 0, src = (u8 *)self; i < 4; i++) {
+        u8 *e = dst + i * 0x30;
+        e[0x90] = src[0x5C0];
+        e[0x91] = src[0x5C1];
+        e[0x92] = src[0x5C2];
+        e[0x93] = self->unk618 * src[0x5C3] / 255;
+        src += 4;
     }
-    if (mode[1] == '+' || mode[2] == '+') {
-        ret = 0x10;
-        m = 2;
-    }
-    *optr = m | o;
-    return ret;
 }
 
-s32 func_001A4468(u32 *y)
-{
-    s32 k;
-    u32 x = *y;
+typedef struct _Bigint {
+    struct _Bigint *_next;
+    s32 _k, _maxwds, _sign, _wds;
+    u32 _x[1];
+} _Bigint;
 
-    if (x & 7) {
-        if (x & 1) {
-            return 0;
-        }
-        if (x & 2) {
-            *y = x >> 1;
-            return 1;
-        }
-        *y = x >> 2;
-        return 2;
-    }
-    k = 0;
-    if (!(x & 0xFFFF)) {
-        k = 16;
-        x >>= 16;
-    }
-    if (!(x & 0xFF)) {
-        k += 8;
-        x >>= 8;
-    }
-    if (!(x & 0xF)) {
-        k += 4;
-        x >>= 4;
-    }
-    if (!(x & 0x3)) {
-        k += 2;
-        x >>= 2;
-    }
-    if (!(x & 1)) {
-        k++;
-        x >>= 1;
-        if (!x & 1) {
-            return 32;
-        }
-    }
-    *y = x;
-    return k;
-}
+_Bigint *func_004D2208(void *ptr, s32 k); /* Balloc */
 
-Bigint *func_004D2670(Reent *ptr, s32 i)
+_Bigint *func_004D2670(void *ptr, s32 i)
 {
-    Bigint *b;
+    _Bigint *b;
 
     b = func_004D2208(ptr, 1);
-    b->x[0] = i;
-    b->wds = 1;
+    b->_x[0] = i;
+    b->_wds = 1;
     return b;
 }
 
-s32 func_001A49C0(Bigint *a, Bigint *b)
-{
-    u32 *xa;
-    u32 *xa0;
-    u32 *xb;
-    u32 *xb0;
-    s32 i;
-    s32 j;
+extern double D_0037ED58[];
+double ovl_netgui_a_func_001B3A38(double a, double b); /* __muldf3 */
 
-    i = a->wds;
-    j = b->wds;
-    if (i -= j) {
-        return i;
+double func_001A5058(s32 dig)
+{
+    double v = 1.0;
+
+    if (dig < 24) {
+        return D_0037ED58[dig];
     }
-    xa0 = a->x;
-    xa = xa0 + j;
-    xb0 = b->x;
-    xb = xb0 + j;
-    for (;;) {
-        if (*--xa != *--xb) {
-            return *xa < *xb ? -1 : 1;
-        }
-        if (xa <= xa0) {
-            break;
-        }
+    while (dig > 0) {
+        v = ovl_netgui_a_func_001B3A38(v, 10.0);
+        dig--;
     }
-    return 0;
+    return v;
+}
+
+struct malloc_chunk {
+    u32 prev_size;
+    u32 size;
+    struct malloc_chunk *fd;
+    struct malloc_chunk *bk;
+};
+typedef struct malloc_chunk *mchunkptr;
+
+void *func_001A11D0(void *reent, u32 bytes); /* _malloc_r */
+void *func_0019C8DC(void *dst, s32 c, u32 n); /* memset */
+
+void *func_001A50C8(void *reent, u32 n, u32 elem_size)
+{
+    mchunkptr p;
+    u32 csz;
+    u32 sz = n * elem_size;
+    void *mem;
+
+    mem = func_001A11D0(reent, sz);
+
+    if (mem == 0) {
+        return 0;
+    } else {
+        p = (mchunkptr)((char *)mem - 8);
+        csz = p->size & ~3;
+        {
+            u32 mzsz = csz - 4;
+            if (mzsz <= 9 * sizeof(mzsz)) {
+                u32 *mz = (u32 *)mem;
+                if (mzsz >= 5 * sizeof(mzsz)) {
+                    *mz++ = 0;
+                    *mz++ = 0;
+                    if (mzsz >= 7 * sizeof(mzsz)) {
+                        *mz++ = 0;
+                        *mz++ = 0;
+                        if (mzsz >= 9 * sizeof(mzsz)) {
+                            *mz++ = 0;
+                            *mz++ = 0;
+                        }
+                    }
+                }
+                *mz++ = 0;
+                *mz++ = 0;
+                *mz = 0;
+            } else {
+                func_0019C8DC(mem, 0, mzsz);
+            }
+        }
+        return mem;
+    }
 }

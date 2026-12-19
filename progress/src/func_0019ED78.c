@@ -1,27 +1,46 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* identical to func_0019FC58 (matched), with its names changed by decompdecomp */
 
-M2C_UNK func_0019F1B0(s32);                         /* extern */
-M2C_UNK func_0019F210(s32);                         /* extern */
-s32 func_001A22E8(s32, s32, s32);                   /* extern */
-extern M2C_UNK func_003399B8;
-
-s32 func_0019ED78(s32 arg0, s32 arg1) {
-    s32 temp_17;
-
-    func_0019F1B0(M2C_FIELD(&func_003399B8, s32 *, 0x1044));
-    temp_17 = func_001A22E8(M2C_FIELD(&func_003399B8, s32 *, 0x1044), arg0, arg1);
-    func_0019F210(M2C_FIELD(&func_003399B8, s32 *, 0x1044));
-    return temp_17;
+typedef unsigned char u8;
+typedef int s32;
+typedef unsigned int u32;
+struct _atexit { struct _atexit *_next; s32 _ind; void (*_fns[32])(void); };
+typedef struct { u8 pad0[0x148]; struct _atexit *_atexit; struct _atexit _atexit0; } Reent;
+extern Reent *D_0033A9FC[];
+void func_0019F1B0(Reent *);
+void func_0019F210(Reent *);
+void func_001A1900(Reent *, void *);
+void *func_001A22E8(Reent *, u32, u32);
+void func_0019EE28(void *ptr) {
+    func_0019F1B0(D_0033A9FC[0]);
+    func_001A1900(D_0033A9FC[0], ptr);
+    func_0019F210(D_0033A9FC[0]);
+}
+extern s32 D_0033AD60;
+extern s32 D_0033AD64;
+extern s32 D_0033B2C0;
+s32 func_001A54D0(void);
+s32 ovl_netgui_a_func_001A5620(s32);
+void func_0019F1B0(Reent *r) {
+    s32 id = func_001A54D0();
+    if (D_0033AD60 == id) {
+        D_0033AD64++;
+    } else {
+        ovl_netgui_a_func_001A5620(D_0033B2C0);
+        D_0033AD60 = id;
+        D_0033AD64++;
+    }
+}
+void func_001A5600(s32);
+void func_0019F210(Reent *r) {
+    if (--D_0033AD64 == 0) {
+        D_0033AD60 = -1;
+        func_001A5600(D_0033B2C0);
+    }
+}
+void *func_0019ED78(u32 arg0, u32 arg1) {
+    void *ret;
+    func_0019F1B0(D_0033A9FC[0]);
+    ret = func_001A22E8(D_0033A9FC[0], arg0, arg1);
+    func_0019F210(D_0033A9FC[0]);
+    return ret;
 }

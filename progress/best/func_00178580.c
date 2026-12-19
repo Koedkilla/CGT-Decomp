@@ -1,28 +1,19 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern M2C_UNK D_00552388;
-
+extern s32 D_00552388[4];
 void func_00178580(void) {
-    s32 *var_2;
-    s32 var_3;
-
-    var_3 = 3;
-    var_2 = &D_00552388 + 0xC;
+    s32 *p = D_00552388;
+    s32 value = -1;
+    s32 i = 3;
+    p += 3;
     do {
-        *var_2 = -1;
-        var_3 -= 1;
-        var_2 -= 4;
-    } while (var_3 >= 0);
+        *p = value;
+        i--;
+        p--;
+    } while (i >= 0);
+}
+
+typedef struct NetMgr { u8 pad0[0xB8]; s32 unkB8; } NetMgr;
+extern s32 D_005627C8[3];
+s32 func_00371E20(s32, s32);
+void func_00178608(s32 arg0) {
+    func_00371E20(((NetMgr **)D_005627C8)[0]->unkB8, arg0 & 0xFF);
 }

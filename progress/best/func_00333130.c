@@ -1,26 +1,44 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
 extern void *D_00560DF0;
-
+void func_003330D8(void *arg0, s32 arg1) {
+    s64 old = *(s64 *)((u8 *)arg0 + 0xC8);
+    *(s32 *)((u8 *)arg0 + 0x40) = arg1;
+    *(s64 *)((u8 *)arg0 + 0xC8) =
+        (old & 0xF0000000FFFFFFFFLL) |
+        ((s64)(((old >> 32) & 0x0FFFFFFF) | 4) << 32);
+    *(s32 *)((u8 *)arg0 + 0xC0) = *(s32 *)((u8 *)(*(void **)D_00560DF0) + 0x14);
+}
 void func_00333130(void *arg0, s32 arg1) {
-    s64 temp_4;
-
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    s64 old;
+    *(s32 *)((u8 *)arg0 + 0x40) = arg1;
     if (arg1 != 0) {
-        temp_4 = M2C_FIELD(arg0, s64 *, 0xC8);
-        M2C_FIELD(arg0, s64 *, 0xC8) = (s64) ((temp_4 & ((((0xF000 << 0x20) | 0xFFFF) << 0x10) | 0xFFFF)) | ((((temp_4 >> 0x20) & 0x0FFFFFFF) | 4) << 0x20));
+        old = *(s64 *)((u8 *)arg0 + 0xC8);
+        *(s64 *)((u8 *)arg0 + 0xC8) =
+            (old & 0xF0000000FFFFFFFFLL) |
+            ((s64)(((old >> 32) & 0x0FFFFFFF) | 4) << 32);
     }
-    M2C_FIELD(arg0, s32 *, 0xC0) = (s32) M2C_FIELD(D_00560DF0, s32 *, 0x14);
+    *(s32 *)((u8 *)arg0 + 0xC0) = *(s32 *)((u8 *)(*(void **)D_00560DF0) + 0x14);
+}
+void func_00333190(void *arg0) {
+    s64 old = *(s64 *)((u8 *)arg0 + 0xC8);
+    *(s64 *)((u8 *)arg0 + 0xC8) =
+        ((old & 0x3FFFFFFFFFFFFFFFLL) | (1LL << 62)) & 0xF0000000FFFFFFFFLL;
+    *(s16 *)((u8 *)arg0 + 0xE0) = (s16)0xFFFF;
+    *(s8 *)((u8 *)arg0 + 0xD8) = (s8)0xFF;
+    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
+}
+extern void *D_0055F930;
+void func_004122C0(s32, u8, void *);
+void func_0053E410(f32 *, s32);
+void func_00412580(s32, u8, f32 *, s32, f32);
+void func_00334360(void *arg0) {
+    f32 tmp[4];
+    void *global = *(void **)D_0055F930;
+    func_004122C0(*(s32 *)((u8 *)global + 0x2C), *((u8 *)arg0 + 0xD8), (u8 *)arg0 + 0x50);
+    func_0053E410(tmp, *(s32 *)((u8 *)arg0 + 0xC4));
+    tmp[0] *= tmp[3];
+    tmp[1] *= tmp[3];
+    tmp[2] *= tmp[3];
+    tmp[3] = 1.0f;
+    func_00412580(*(s32 *)((u8 *)global + 0x2C), *((u8 *)arg0 + 0xD8), tmp, 1, 0.0f);
 }

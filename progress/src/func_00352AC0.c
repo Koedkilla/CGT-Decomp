@@ -1,47 +1,31 @@
-/* Scene tree debug helpers (same file as func_00352AF8 / func_00352C38, built -Os -G0).
- * The globals are written in the incomplete-array form so that they are read with lui/lw whatever -G says;
- * with -G0 (this file's real flag) D_005616F4 is a colour union { u32 rgba; struct { u8 r, g, b, a; } c; }
- * and D_00567578 a plain pointer. */
-typedef struct Node352 Node352;
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-typedef struct Scene352 {
-    Node352 *root;              /* 0x000 */
-    u8 pad4[0x50C];
-    s32 unk510;                 /* 0x510 */
-    s32 unk514;                 /* 0x514 */
-    u8 pad518[8];
-    void *unk520;               /* 0x520 */
-} Scene352;
+s32 func_00352AF8(s32);                             /* extern */
+extern s32 D_005616EC;
+extern s32 D_005616F0;
 
-extern u32 D_005616EC[];        /* recursion depth of func_00352AF8 */
-extern u32 D_005616F0[];        /* deepest level reached */
-extern u32 D_005616F4[];        /* debug colour (0x800000FF / 0x8000FF00) */
-extern void *D_00567578[];
+s32 func_00352AC0(s32 *arg0) {
+    s32 temp_4;
+    s32 var_2;
 
-s32 func_00352AF8(Node352 *);
-void func_00352C38(Node352 *);
-void func_00406F88(void *);
-void func_00407170(void *);
-
-void func_00352BD0(Scene352 *self) {
-    if (self->unk514 != 0) {
-        if (self->root != NULL) {
-            func_00407170(D_00567578[0]);
-            func_00406F88(D_00567578[0]);
-            D_005616F4[0] = 0x800000FF;
-            func_00352C38(self->root);
-        }
+    D_005616EC = 0;
+    D_005616F0 = 0;
+    temp_4 = *arg0;
+    var_2 = 0;
+    if (temp_4 != 0) {
+        var_2 = func_00352AF8(temp_4);
     }
-}
-
-s32 func_00352AC0(Scene352 *self) {
-    s32 count;
-
-    D_005616EC[0] = 0;
-    D_005616F0[0] = 0;
-    count = 0;
-    if (self->root != NULL) {
-        count = func_00352AF8(self->root);
-    }
-    return count;
+    return var_2;
 }

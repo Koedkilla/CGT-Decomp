@@ -1,33 +1,39 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+s32 func_004C5790(s32, s32, s32, s32);
 
-static s32 m2c_sp[64];
-M2C_UNK func_004C5510();                 /* extern */
-M2C_UNK func_004C5658();                 /* extern */
-M2C_UNK func_004C7960();                         /* extern */
+void func_004C5760(s32 a, s32 b, s32 c) {
+    func_004C5790(a, 0x1869F, b, c);
+}
 
-s32 func_004C56B8(s32 arg0, s32 arg1) {
+s32 func_004C5418(void);
+
+u16 *func_004C5708(u16 *base, s32 key) {
+    u16 *p = (u16 *)((u8 *)base + (func_004C5418() << 1));
+    while (*p != (u16)key) {
+        p--;
+    }
+    return p;
+}
+
+s32 func_004C7960(const u8 *);
+void func_004C5510(void *, const u8 *);
+void func_004C5658(s32, void *);
+
+s32 func_004C56B8(s32 arg0, const u8 *arg1) {
+    u8 buffer[0x200];
     func_004C7960(arg1);
-    func_004C5510(m2c_sp, arg1);
-    func_004C5658(arg0, m2c_sp);
+    func_004C5510(buffer, arg1);
+    func_004C5658(arg0, buffer);
     return arg0;
+}
+
+s32 func_004C5578(s16 *dst, const u8 *src, s32 max) {
+    s32 len = func_004C7960(src);
+    s32 count = (max >= len) ? len : (max - 1);
+    if (count > 0) {
+        do {
+            *dst++ = *src++;
+        } while (--count != 0);
+    }
+    *dst = 0;
+    return (s32)(dst - (s16 *)0); /* placeholder return address expression */
 }

@@ -1,0 +1,1 @@
+extern s32 D_00F54F34; typedef struct{s32 *items;s32 x4,x8,count;} D_00F54EA0_t; extern D_00F54EA0_t D_00F54EA0; s32 func_001344F8(s32 arg0){s32 index=arg0-*(s32*)0xF54F34;if(index>=0){if(index<D_00F54EA0.count)return D_00F54EA0.items[index];}return 0;}

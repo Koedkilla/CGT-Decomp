@@ -1,79 +1,56 @@
-/* identical to func_00110DA8 in SLUS-21045 VN (matched), with its names changed by decompdecomp */
-/* identical to func_00370D08 in SLUS-21172 CGT PS2 (matched), with its names changed by decompdecomp */
-typedef struct {
-    u32 flags;          /* 0x00 */
-    u8 pad4[0x10];
-    u8 name[0x30];      /* 0x14 */
-    s32 unk44;
-    u8 pad48[4];
-    f32 unk4C;
-} NetIf; /* 0x50 */
+typedef struct { u8 count; u8 pad1[3]; void *entries; u8 pad8[0x28]; u8 flags; s32 current; void *vtable; } FogSet;
+extern s32 D_005E0198[];
+void func_0030FED0(FogSet *, u8, s32);
+void func_0030FE10(FogSet *);
+FogSet *func_0030F788(FogSet *self) {
+    self->vtable = D_005E0198; self->entries = 0; self->flags = 0;
+    func_0030FED0(self, 0, 2); func_0030FE10(self);
+    self->current = -2; return self;
+}
 
-extern NetIf D_0063CC58;
-void func_0030F788(NetIf *nif);
-
+extern u8 D_0063CC58[];
+void func_0030F788(void *);
 void func_0030FEF0(s32 ok, s32 id) {
     if (id == 0xFFFF) {
-        if (ok != 0) {
-            func_0030F788(&D_0063CC58);
-        }
+        if (ok != 0) func_0030F788(D_0063CC58);
     }
 }
 
-char *func_0036FFF8(void *p);
-void func_00370A18(NetIf *nif);
-void func_00345260(s32 h, s32 a, s32 b, s32 c);
-void func_003452D8(s32 h);
-int func_004C8D88(const char *fmt, ...);
-extern s32 D_00561654;
-extern const char D_006061D0[];
-
-void func_00370B30(NetIf *nif) {
-    func_004C8D88(D_006061D0, func_0036FFF8(nif->name));
-    nif->flags &= ~2;
-    func_00370A18(nif);
-    func_00345260(D_00561654, 0xE, 0, 0);
-    func_003452D8(D_00561654);
+void func_0030EE60(void *);
+s32 func_004BD430(s32, s32, s32);
+extern s32 D_0057A6E4;
+typedef struct { void *ptr; s32 count; s32 unk8; s32 unkC; } EE00Obj;
+s32 func_0030EE00(EE00Obj *arg0) {
+    arg0->ptr = (void *)func_004BD430(D_0057A6E4, arg0->count * 0x60, 4);
+    func_0030EE60(arg0);
+    return arg0->ptr != 0;
 }
 
-typedef struct {
-    s32 a;
-    s32 b;
-} IdPair;
-
-typedef struct {
-    s32 key;
-    s32 val;
-} IdEntry;
-
-typedef struct {
-    u8 pad0[0x42C8];
-    IdEntry dyn[5];     /* 0x42C8 */
-    IdPair *table;      /* 0x42F0 */
-} IdObj;
-
-void func_00371510(IdObj *obj, u8 id, s32 a, s32 b) {
-    if (id < 0x26) {
-        obj->table[id].a = a;
-        obj->table[id].b = b;
+void func_005497E8(void *);
+void func_005497F0(void *);
+void func_005497F8(void *, f32 *);
+extern u8 D_0063CAC0[];
+extern u8 D_0063CB60[];
+extern f32 D_0063CB90[];
+extern f32 D_0063CBB4;
+extern u8 D_0063CBC0[];
+void func_0030EB70(s32 arg0, s32 arg1) {
+    u8 *ptr;
+    s32 n;
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        n = 1;
+        ptr = D_0063CAC0;
+        do {
+            n -= 1;
+            func_005497E8(ptr);
+            ptr += 0x50;
+        } while (n != -1);
+        func_005497F0(D_0063CB60);
+        D_0063CB90[0] = 0.9f;
+        D_0063CB90[2] = 0.4f;
+        D_0063CBB4 = -1.0f;
+        D_0063CB90[3] = 1.0f;
+        D_0063CB90[1] = 0.7f;
+        func_005497F8(D_0063CBC0, &D_0063CBB4);
     }
-}
-
-u8 func_00371540(IdObj *obj, s32 key, s32 val) {
-    u32 i;
-
-    for (i = 0; i < 5; i++) {
-        if (obj->dyn[i].key == key) {
-            obj->dyn[i].val = val;
-            return i + 0x26;
-        }
-    }
-    for (i = 0; i < 5; i++) {
-        if (obj->dyn[i].key == 0) {
-            obj->dyn[i].key = key;
-            obj->dyn[i].val = val;
-            return i + 0x26;
-        }
-    }
-    return 0;
 }

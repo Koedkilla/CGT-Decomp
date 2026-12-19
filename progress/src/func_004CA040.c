@@ -15,7 +15,7 @@ struct _reent {
 
 extern struct _reent *D_0057B76C[];         /* _impure_ptr */
 
-void func_001001C8(int) __attribute__((noreturn));  /* _exit */
+void crt0_exit_zero(int) __attribute__((noreturn));  /* _exit */
 void func_004CA570(struct _reent *);                /* __malloc_lock */
 void func_004CA5D0(struct _reent *);                /* __malloc_unlock */
 void *func_004D0420(struct _reent *, u32, u32);
@@ -35,7 +35,7 @@ void func_004CA0A0(int code) {
     }
     if (D_0057B76C[0]->__cleanup)
         (*D_0057B76C[0]->__cleanup)(D_0057B76C[0]);
-    func_001001C8(code);
+    crt0_exit_zero(code);
 }
 
 void *func_004CA040(u32 arg0, u32 arg1) {

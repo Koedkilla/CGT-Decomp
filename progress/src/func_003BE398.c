@@ -1,3 +1,4 @@
+/* identical to func_0054CB18 (matched), with its names changed by decompdecomp */
 /* identical to func_00102330 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES

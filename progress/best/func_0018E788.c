@@ -1,77 +1,65 @@
-typedef struct NgList NgList;
 
-typedef struct {
-    s32 type;               /* 0x0 */
-    s32 unk4;
-    long val;               /* 0x8: stored with sd */
-    u8 pad10[0xF0];
-} NgMsg;                    /* 0x100 bytes */
-
-struct NgList {
+typedef struct NgList {
     u8 pad0[0x980];
-    s32 *items;             /* 0x980 */
+    s32 *items;
     u8 pad984[0x9C0 - 0x984];
-    s32 f9C0;               /* 0x9C0 */
-    s32 count;              /* 0x9C4 */
-};
-
-typedef s32 (*NgFn3)(NgList *, NgList *, NgList *);
+    s32 f9C0;
+    s32 count;
+} NgList;
 typedef void (*NgFn1)(NgList *);
-typedef void (*NgFn2)(NgList *, s32);
-
-/* the parent class's vtable slots in the overlay (no symbols of their own) */
 extern u8 func_00332F78[];
-extern u8 func_00333080[];
-extern u8 func_003330B8[];
-
 #define PARENT_FN(sym, off, type) (*(type *)((u8 *)(sym) + (off)))
-
 void func_0016C638(s32);
-void func_0016C7F8(s32, NgMsg *, s32);
-void func_0016CF38(s32, s32);
-void func_0018EDA8(NgList *);
-void func_18EC38(NgList *);
-void func_0018ED18(NgList *);
-
-s32 func_0018E860(NgList *o, NgList *a, NgList *b) {
-    NgMsg msg;
-    s32 i;
-    s32 r;
-
-    r = PARENT_FN(func_00333080, 0, NgFn3)(o, a, b);
-    if (a->f9C0 != b->f9C0) {
-        o->f9C0 = a->f9C0;
-        msg.type = 0x48;
-        msg.val = o->f9C0;
-        for (i = 0; i < o->count; i++) {
-            func_0016C7F8(o->items[i], &msg, 1);
-        }
-        r = 1;
-    }
-    return r;
-}
-
-void func_0018E820(NgList *o) {
-    PARENT_FN(func_00332F78, 0xC0, NgFn1)(o);
-    func_0018EDA8(o);
-    func_18EC38(o);
-    func_0018ED18(o);
-}
-
-void func_0018E910(NgList *o, s32 arg1) {
-    s32 i;
-
-    PARENT_FN(func_003330B8, 0, NgFn2)(o, arg1);
-    for (i = 0; i < o->count; i++) {
-        func_0016CF38(o->items[i], arg1);
-    }
-}
-
 void func_0018E788(NgList *o) {
     s32 i;
-
     PARENT_FN(func_00332F78, 0xB8, NgFn1)(o);
     for (i = 0; i < o->count; i++) {
         func_0016C638(o->items[i]);
     }
+}
+
+extern char func_0032DE18[];
+s32 func_0012AB78(s32, s32);
+void func_00143E88(s64 arg1) {
+    if ((s32)arg1 == 0) {
+        func_0012AB78(*(s32 *)0xF59F98, *(s32 *)(func_0032DE18 + 0x718));
+    }
+}
+
+extern char func_0032F940[];
+extern char func_0037A5B0[];
+void *func_0019CC64(void *, void *);
+void func_0015DA40(void *);
+void func_0013E370(s32, s32);
+void func_00142298(void) {
+    char *temp_17;
+    char *var_2;
+    temp_17 = func_0032F940 + 0x80;
+    var_2 = (char *)func_0019CC64(temp_17, func_0037A5B0 + 0x118);
+    if (var_2 == NULL) {
+        *(u8 *)(func_0032F940 + 0x80) = *(u8 *)(func_0037A5B0 + 0xD0);
+        var_2 = temp_17 - 0x600;
+    }
+    var_2[0x1312] = 0xFF;
+    var_2[0x1311] = 0xFF;
+    func_0015DA40(var_2);
+    func_0013E370(1, 0xC);
+}
+
+typedef struct {
+    s32 unk0; s32 unk4; void (*unk8)(void); s32 unkC;
+    s32 unk10; s32 unk14; s32 unk18; s32 unk1C;
+} NgPageDesc;
+void func_001388F8(NgPageDesc *, s32, void (*)(void), void (*)(void), void (*)(void));
+s32 func_00138918(NgPageDesc *);
+void func_00142168(void);
+void func_0012BBF8(void);
+extern char func_00142310[];
+void func_0014221C(void) {
+    NgPageDesc desc;
+    func_001388F8(&desc, 0, NULL, (void (*)(void))func_00142310, NULL);
+    *(s32 *)0xF59804 = func_00138918(&desc);
+    *(s32 *)(func_0032DE18 + 0x66C) = 0;
+    func_00142168();
+    func_0012BBF8();
 }

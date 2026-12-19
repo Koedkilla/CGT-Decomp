@@ -1,48 +1,101 @@
-/* identical to func_00118888 in SLUS-21045 VN (matched), with its names changed by decompdecomp */
-/* identical to func_0019CFF0 in SLUS-21172 CGT PS2 (matched), with its names changed by decompdecomp */
-typedef struct { f32 x, y, z, w; } Vec4f __attribute__((aligned(16)));
+/* identical to func_0019D638 (matched), with its names changed by decompdecomp */
+typedef char *va_list;
+#define va_start(ap, last) ((ap) = ((va_list)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8)))
+#define va_end(ap) ((void)0)
 
-void func_004C83F8(s32, s32, s32);
-Vec4f *func_00360F30(s32, s32);
-void func_002F8E68(s32, Vec4f *, s32);
-void func_001AA450(s32);
-void func_00324760(s32, s32);
-void func_003247C0(s32, s32, s32);
-void func_00330E88(s32);
-void func_004C4AC0(s32, f32, f32);
+typedef struct {
+    u8 *base;
+    s32 size;
+} SBuf;
 
-extern s32 D_0057B76C[];
-extern s32 D_0055F980[];
-extern s32 D_0055F988[];
-extern s32 D_0055F9B0[];
-extern s32 D_0055FA04[];
+typedef struct File {
+    u8 *p;          /* 0x00 */
+    s32 r;          /* 0x04 */
+    s32 w;          /* 0x08 */
+    s16 flags;      /* 0x0C */
+    s16 file;       /* 0x0E */
+    SBuf bf;        /* 0x10 */
+    s32 lbfsize;    /* 0x18 */
+    void *cookie;   /* 0x1C */
+    s32 (*read)(void *, char *, s32);        /* 0x20 */
+    s32 (*write)(void *, const char *, s32); /* 0x24 */
+    s32 (*seek)(void *, s32, s32);           /* 0x28 */
+    s32 (*close)(void *);                    /* 0x2C */
+    SBuf ub;        /* 0x30 */
+    u8 *up;         /* 0x38 */
+    s32 ur;         /* 0x3C */
+    u8 ubuf[3];     /* 0x40 */
+    u8 nbuf[1];     /* 0x43 */
+    SBuf lb;        /* 0x44 */
+    s32 blksize;    /* 0x4C */
+    s32 offset;     /* 0x50 */
+    void *data;     /* 0x54 */
+} File;
 
-void func_004C84D8(s32 arg0, s32 arg1) {
-    func_004C83F8(D_0057B76C[0], arg0, arg1);
+typedef struct Glue {
+    struct Glue *next;
+    s32 niobs;
+    File *iobs;
+} Glue;
+
+typedef struct {
+    u8 pad[0x1D8];
+    Glue sglue;
+} Reent;
+
+extern u8 D_0057A728[];
+s32 func_004C83F8(void *, const char *, File *);
+s32 func_0019CEC8(const char *);
+s32 func_0019DDA8(void *, char *, s32);
+s32 func_0019DFB8(File *, const char *, va_list);
+long func_001A38C8(void *, s32, char *, s32);
+
+s32 func_004C84D8(const char *s, File *fp) {
+    return func_004C83F8(*(void **)(D_0057A728 + 0x1044), s, fp);
 }
 
-void func_0019D1A0(s32 arg0) {
-    Vec4f v = *func_00360F30(D_0057B76C[0], arg0);
-    func_002F8E68(D_0055F980[0], &v, 0);
+s32 func_0019DAC0(Reent *ptr, s32 (*fn)(File *)) {
+    Glue *g;
+    File *fp;
+    s32 n;
+    s32 ret = 0;
+
+    for (g = &ptr->sglue; g != NULL; g = g->next) {
+        for (fp = g->iobs, n = g->niobs; --n >= 0; fp++) {
+            if (fp->flags != 0) {
+                ret |= fn(fp);
+            }
+        }
+    }
+    return ret;
 }
 
-void func_0019D1E8(s32 arg0) {
-    func_00324760(D_0055FA04[0], 0);
-    func_003247C0(D_0055FA04[0], 0, arg0);
-    func_00330E88(D_0055F9B0[0]);
-    if (arg0 != 0) {
-        func_001AA450(0);
-        func_004C4AC0(D_0055F988[0], 1.0f, 5.0f);
+s32 func_0019DDB0(const char *str, const char *fmt, ...) {
+    s32 ret;
+    va_list ap;
+    File f;
+
+    f.flags = 4;
+    f.bf.base = f.p = (u8 *)str;
+    f.bf.size = f.r = func_0019CEC8(str);
+    f.read = func_0019DDA8;
+    f.ub.base = NULL;
+    f.lb.base = NULL;
+    f.data = *(void **)(D_0057A728 + 0x1044);
+    va_start(ap, fmt);
+    ret = func_0019DFB8(&f, fmt, ap);
+    va_end(ap);
+    return ret;
+}
+
+s32 func_0019DE48(File *fp, char *buf, s32 n) {
+    s32 ret;
+
+    ret = func_001A38C8(fp->data, fp->file, buf, n);
+    if (ret >= 0) {
+        fp->offset += ret;
     } else {
-        func_001AA450(1);
+        fp->flags &= ~0x1000;
     }
-}
-
-void func_0019D278(s32 arg0, s32 arg1) {
-    func_00324760(D_0055FA04[0], arg1);
-    func_003247C0(D_0055FA04[0], arg1, arg0);
-    func_00330E88(D_0055F9B0[0]);
-    if (arg0 != 0) {
-        func_004C4AC0(D_0055F988[0], 1.0f, 5.0f);
-    }
+    return ret;
 }

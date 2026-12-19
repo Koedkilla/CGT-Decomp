@@ -1,43 +1,53 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_004C7960();                                /* extern */
-
+s32 func_004C7960(const u8 *);
 s32 func_004C6038(s8 *arg0) {
-    s32 temp_2;
-    s32 temp_2_2;
-    s32 var_10;
-    s32 var_11;
-    s32 var_8;
-    s8 *var_9;
-
-    temp_2 = func_004C7960() * 8;
-    var_8 = 1;
-    var_11 = 1;
-    if (temp_2 > 0) {
-        var_10 = temp_2;
-        var_9 = arg0;
+    s32 count = func_004C7960((const u8 *)arg0) * 8;
+    s32 acc = 1;
+    s32 mask = 1;
+    if (count > 0) {
+        s32 left = count;
+        s8 *p = arg0;
         do {
-            temp_2_2 = (!(var_8 & 1) ? 0 : 1) ^ ((!(var_8 & 2) ? 0 : 1) ^ ((!(var_8 & 0x80000000) ? 0 : 1) ^ (!(var_8 & 0x200000) ? 0 : 1))) ^ (!(*var_9 & var_11) ? 0 : 1);
-            var_11 = (var_11 * 2) & 0xFF;
-            var_8 = (var_8 * 2) | temp_2_2;
-            if (var_11 == 0) {
-                var_9 += 1;
-                var_11 = 1;
+            s32 b31 = 1;
+            s32 b21 = 1;
+            s32 b2 = 1;
+            s32 b1 = 1;
+            s32 inbit = 1;
+            if ((acc & 0x80000000) == 0) b31 = 0;
+            if ((acc & 0x00200000) == 0) b21 = 0;
+            b31 ^= b21;
+            if ((acc & 2) == 0) b2 = 0;
+            b2 ^= b31;
+            if ((acc & 1) == 0) b1 = 0;
+            b1 ^= b2;
+            if ((*p & mask) == 0) inbit = 0;
+            inbit ^= b1;
+            acc = (acc << 1) | inbit;
+            mask = (mask << 1) & 0xFF;
+            if (mask == 0) {
+                p++;
+                mask = 1;
             }
-            var_10 -= 1;
-        } while (var_10 != 0);
+            left--;
+        } while (left != 0);
     }
-    return var_8;
+    return acc;
+}
+
+extern u8 D_00618839[];
+s32 func_004C6360(u8 *arg0) {
+    s32 value = 0;
+    volatile u8 *p = arg0;
+    u8 c;
+    if (*p == 0) return 0;
+    c = *p;
+    do {
+        value = (value * 0x10) + ((D_00618839[c] & 1) ? (c + 0x20) : c);
+        {
+            u32 overflow = value & 0xF0000000;
+            if (overflow != 0) value = (value ^ (overflow >> 24)) & 0x0FFFFFFF;
+        }
+        p++;
+        c = *p;
+    } while (c != 0);
+    return value;
 }

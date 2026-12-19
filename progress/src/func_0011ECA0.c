@@ -1,17 +1,43 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* identical to func_0011EF70 (matched), with its names changed by decompdecomp */
+/* identical to func_0022D9B8 in SLUS-21045 VN (matched), with its names changed by decompdecomp */
+/* identical to func_0011E3D8 in SLUS-21172 CGT PS2 (matched), with its names changed by decompdecomp */
+typedef struct MeCmd {
+    u8 pad0[0x14];
+    s32 *args;                    /* 0x14 */
+} MeCmd;
 
-s32 ovl_netgui_a_func_0011ECA0(u32 arg0) {
-    return arg0 <= 0xFFFFU;
+typedef struct MeCtx {
+    u8 pad0[0x40];
+    MeCmd *cmd;                   /* 0x40 */
+} MeCtx;
+
+extern void (*D_00553A4C[])(void);
+extern void (*D_00553A60[])(void);
+extern void (*D_005532D4[])(s32, MeCmd *);
+extern void (*D_005533C0[])(s32, s32);
+
+/* me_enableletterbox */
+void func_0011ECA0(MeCtx *ctx)
+{
+    D_00553A4C[0]();
+}
+
+/* me_disableletterbox */
+void func_0011E400(MeCtx *ctx)
+{
+    D_00553A60[0]();
+}
+
+void func_0011E430(MeCtx *ctx)
+{
+    MeCmd *cmd = ctx->cmd;
+
+    D_005532D4[0](cmd->args[0], cmd);
+}
+
+void func_0011E4A0(MeCtx *ctx)
+{
+    s32 *args = ctx->cmd->args;
+
+    D_005533C0[0](args[0], -1);
 }

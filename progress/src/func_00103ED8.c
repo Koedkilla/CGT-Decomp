@@ -1,5 +1,8 @@
-void func_001A5610(s32 sid);
+/* identical to func_00100960 (matched), with its names changed by decompdecomp */
+/* func_00103ED8 */
+extern void func_001A5610(void);
 
-void func_00103ED8(s32 sid) {
-    func_001A5610(sid);
+void func_00103ED8(void) {
+    void (*fp)(void) = func_001A5610;
+    fp();
 }

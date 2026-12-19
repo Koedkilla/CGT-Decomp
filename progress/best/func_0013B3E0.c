@@ -1,49 +1,98 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-M2C_UNK func_0013AE40();                      /* extern */
+typedef struct {
+    s32 *items;
+    s32 capacity;
+    s32 unused8;
+    s32 count;
+} List_0013;
 
-void func_0013B3E0(void *arg0, void *arg1) {
-    s32 *temp_3;
-    s32 temp_17;
-    s32 temp_4;
-    s32 var_6;
+void func_00139320(void);
 
-    temp_17 = M2C_FIELD(arg1, s32 *, 0xC);
-loop_3:
-    if (M2C_FIELD(arg0, s32 *, 4) < (M2C_FIELD(arg0, s32 *, 0xC) + temp_17)) {
-        func_0013AE40(arg0);
-        goto loop_3;
+void func_001392F8(s32 a0, s32 a1, s32 a2, s32 a3,
+                   s32 *out0, s32 *out1, s32 *eq0, s32 *eq1) {
+    s32 value, next;
+    *out0 = 0;
+    *out1 = 0;
+    *eq0 = 0;
+    *eq1 = 0;
+    if (a2 == a0) {
+        *eq0 = 1;
+    } else if (a2 < a0) {
+        value = *out0;
+        do {
+            a0 >>= 1;
+            next = value - 1;
+            *out0 = next;
+            if (a2 == a0) {
+                *eq0 = 1;
+                break;
+            }
+            if (a0 < a2) {
+                *out0 = value;
+                break;
+            }
+            value = *out0;
+        } while (next >= -1);
     }
-    var_6 = 0;
-    if (temp_17 > 0) {
-loop_8:
-        temp_4 = *(s32 *)((var_6 * 4) + M2C_FIELD(arg1, s32 *, 0));
-        temp_3 = ((M2C_FIELD(arg0, s32 *, 0xC) + var_6) * 4) + M2C_FIELD(arg0, s32 *, 0);
-        var_6 += 1;
-        *temp_3 = temp_4;
-        if (var_6 < temp_17) {
-            goto loop_8;
-        }
+
+    if (a3 == a1) {
+        *eq1 = 1;
+    } else if (a3 > a1) {
+        value = *out1;
+        do {
+            a1 >>= 1;
+            next = value - 1;
+            *out1 = next;
+            if (a3 == a1) {
+                *eq1 = 1;
+                break;
+            }
+            if (a1 < a3) {
+                *out1 = value;
+                break;
+            }
+            value = *out1;
+        } while (next >= -1);
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + temp_17);
+}
+
+void func_0013AE40(List_0013 *);
+
+void func_0013AF70(List_0013 *list, s32 index, s32 *value) {
+    s32 i;
+    if (list->count >= list->capacity)
+        func_0013AE40(list);
+    i = list->count - 1;
+    if (i >= index) {
+        do {
+            list->items[i + 1] = list->items[i];
+            --i;
+        } while (i >= index);
+    }
+    list->items[index] = *value;
+    list->count++;
+}
+
+void func_0013B3E0(List_0013 *list, List_0013 *src) {
+    s32 i, n;
+    n = src->count;
+    while (list->capacity < list->count + n)
+        func_0013AE40(list);
+    if (n > 0) {
+        for (i = 0; i < n; ++i)
+            list->items[list->count + i] = src->items[i];
+    }
+    list->count += n;
+}
+
+typedef struct {
+    u8 pad0[8];
+    void (*cb)(s32);
+} NetCbObj_0015;
+extern s32 D_00F639C8[];
+void func_0015FA78(void);
+void func_0015E7A0(NetCbObj_0015 *obj) {
+    func_0015FA78();
+    if (obj->cb != NULL)
+        obj->cb(D_00F639C8[0]);
 }

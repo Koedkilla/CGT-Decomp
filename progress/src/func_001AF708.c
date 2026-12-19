@@ -1,103 +1,22 @@
-typedef struct {
-    s32 argc;
-    char *argv[15];
-    char strings[1];
-} KExecArgs;
+void func_001AB818(void *, s32);
+void func_001ACD78(void *p) { func_001AB818(p, 0x15); }
 
-extern KExecArgs *D_0033C5D8;
-extern char D_0037F450[];
+s32 func_001AF458(s32, s32);
+void func_001AF4C8(s32 arg0) { func_001AF458(0xB0001000, arg0); }
 
-char *func_001AF0C8(const char *name, s32 argc, char **argv);
-void func_001AF1E0(void);
-s32 ovl_netgui_a_func_001A5230(void *entry, void *gp, s32 argc, char **argv);
-
-s32 func_001AF1E8(void *entry, void *gp, s32 argc, char **argv)
-{
-    s32 r;
-
-    func_001AF0C8(D_0037F450, argc, argv);
-    func_001AF1E0();
-    r = ovl_netgui_a_func_001A5230(entry, gp, argc, D_0033C5D8->argv);
-    return r;
+extern s32 func_0033C240;
+s32 func_001AF708(void) {
+    if (func_0033C240 < 0) return 0x80008001;
+    return (*(volatile u32 *)0x10001010) & 3;
 }
 
-typedef struct TmNode {
-    struct TmNode *next;
-    struct TmNode *prev;
-    s32 unk8;
-    s32 unkC;
-    unsigned long unk10;
-    unsigned long unk18;
-    unsigned long unk20;
-} TmNode;
-
-typedef struct {
-    unsigned long overflows; /* 0x00 */
-    s32 unk8;                /* 0x08: Timer 2 interrupt handler id, < 0 = not set up */
-    s32 unkC;
-    s32 unk10;               /* 0x10 */
-    TmNode *free;            /* 0x14 */
-    TmNode *head;            /* 0x18 */
-    s32 current;             /* 0x1C */
-} TmState;
-
-extern char func_0033C230[];
-
-static inline TmState *tm_state(void)
-{
-    return (TmState *)(func_0033C230 + 8);
-}
-
-s32 func_001AEBE8(void);
-s32 func_001AEC38(void);
-s32 ovl_netgui_a_func_001A52E0(s32 cause, s32 id);
-s32 func_001A60C0(s32 cause);
-void func_001AF4D8(u32 mode);
-void func_001AF4C8(u32 count);
-unsigned long func_001AFD40(void);
-void func_001AF848(unsigned long now);
-
-s32 func_001AF650(void)
-{
-    s32 oldei;
-
-    if (tm_state()->unk8 < 0)
-        return 0x80008001;
-    if (tm_state()->unk10 != 0)
-        return 0x80000010;
-    oldei = func_001AEBE8();
-    if (ovl_netgui_a_func_001A52E0(11, tm_state()->unk8) == 0) {
-        func_001A60C0(11);
-        func_001AF4D8(0xC00);
-        func_001AF4C8(0);
+s32 func_001A5A40(void);
+void func_001A5A50(void);
+void func_001B1368(void);
+void func_001B1328(void) {
+    if (func_001A5A40() == 0x02000000) {
+        func_001B1368();
+        return;
     }
-    tm_state()->overflows = 0;
-    tm_state()->unk8 = -1;
-    if (oldei)
-        func_001AEC38();
-    return 0;
-}
-
-s32 func_001AF708(void)
-{
-    if (tm_state()->unk8 >= 0)
-        return *(vu32 *)0x10001010 & 3;
-    return 0x80008001;
-}
-
-s32 func_001AF738(void)
-{
-    s32 oldei = func_001AEBE8();
-    u32 mode = *(vu32 *)0x10001010;
-
-    if (mode & 0x80) {
-        if (oldei)
-            func_001AEC38();
-        return 1;
-    }
-    func_001AF4D8((mode & ~0xC00) | 0x80);
-    func_001AF848(func_001AFD40());
-    if (oldei)
-        func_001AEC38();
-    return 0;
+    func_001A5A50();
 }

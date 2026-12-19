@@ -1,4 +1,4 @@
-/* machine draft (m2c), tried by autopilot */
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_0011CEE0(s32, s32, s64, M2C_UNK, void *, u32, s32, s32, s32, u32); /* extern */
 M2C_UNK func_001A8090(void *, u8, u8, u8, u8);      /* extern */
+M2C_UNK mevm_0011cee0(s32, s32, s64, M2C_UNK, void *, u32, s32, s32, s32, u32); /* extern */
 extern M2C_UNK func_00376D38;
 
 s32 func_00118570(s32 arg0, void *arg1, s64 arg2) {
@@ -136,7 +136,7 @@ block_43:
             if ((temp_3_2 >> 4) != 0) {
                 var_3 = var_30 * temp_3_2;
                 do {
-                    func_0011CEE0(arg0, var_20 & 0xFFFF, var_22 & 0xFF, 1, var_17, (u32) ((var_3 > -1) ? var_3 : (var_3 + 0xF)) >> 4, (var_16 & 1) * 8, (var_16 >> 1) * 2, 8, 2U);
+                    mevm_0011cee0(arg0, var_20 & 0xFFFF, var_22 & 0xFF, 1, var_17, (u32) ((var_3 > -1) ? var_3 : (var_3 + 0xF)) >> 4, (var_16 & 1) * 8, (var_16 >> 1) * 2, 8, 2U);
                     temp_2_3 = M2C_FIELD(arg1, u8 *, 0x12) & 0x3F;
                     if (temp_2_3 == 1) {
                         var_17 += 0x20;
@@ -159,7 +159,7 @@ block_53:
 block_42:
     temp_7 = M2C_FIELD(arg1, u16 *, 0xE);
     temp_7_2 = var_30 * temp_7;
-    func_0011CEE0(arg0, var_20 & 0xFFFF, var_22, 1, var_17, (u32) ((temp_7_2 > -1) ? temp_7_2 : (temp_7_2 + 0xF)) >> 4, 0, 0, 0x10, temp_7 >> 4);
+    mevm_0011cee0(arg0, var_20 & 0xFFFF, var_22, 1, var_17, (u32) ((temp_7_2 > -1) ? temp_7_2 : (temp_7_2 + 0xF)) >> 4, 0, 0, 0x10, temp_7 >> 4);
 block_54:
     return 0;
 }

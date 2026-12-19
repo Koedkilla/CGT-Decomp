@@ -1,3 +1,4 @@
+/* identical to func_0027F918 (matched), with its names changed by decompdecomp */
 /* identical to func_0027EC90 (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad0[0x40];

@@ -1,44 +1,24 @@
-extern char D_00646A00[];
-extern char D_006066E8[];
-extern char D_00606740[];
-extern s32 D_00562414[];
-extern s32 D_0056240C[];
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G0, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-char *func_004C7848(char *dst, char *src);
-char *func_00379180(char *dst, char *src);
-void func_00378EB8(void);
-void func_00376418(s32 arg0);
-s32 func_00377578(char *path, s32 mode);
-s32 func_00377910(s32 fd, s32 off, s32 whence);
-s32 func_00354670(s32 fd, char *fmt, ...);
-s32 func_00377610(s32 fd);
+M2C_UNK func_00379180(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK func_004C7848(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK D_006066E8;
+extern M2C_UNK D_00646A00;
 
-char *func_00375780(char *s) {
-    char *p = s;
-    char c;
-    while ((c = *p++) != 0) {
-        if (c == ':') return p;
-    }
-    return s;
-}
-
-char *func_00375728(char *name) {
-    func_004C7848(D_00646A00, name);
-    func_00379180(D_00646A00, D_006066E8);
-    return D_00646A00;
-}
-
-void func_003756C0(void) {
-    func_00378EB8();
-    func_00376418(D_00562414[0]);
-}
-
-void func_00375890(char *name, char *text) {
-    s32 fd;
-    if (D_0056240C[0] & 8) {
-        fd = func_00377578(func_00375728(name), 0x302);
-        func_00377910(fd, 0, 2);
-        func_00354670(fd, D_00606740, text);
-        func_00377610(fd);
-    }
+M2C_UNK *func_00375728(s32 arg0) {
+    func_004C7848(&D_00646A00, arg0);
+    func_00379180(&D_00646A00, &D_006066E8);
+    return &D_00646A00;
 }

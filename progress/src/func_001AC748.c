@@ -1,66 +1,50 @@
+
 typedef struct {
-    s16 delta;
-    s16 index;
-    s32 (*pfn)();
-} VtblEntry;
+    s32 type;
+    u8 pad4[0x3C];
+    s32 x40;
+    u8 pad44[0x1C];
+} Entry99C;
+typedef struct {
+    u8 pad0[8];
+    Entry99C *entries;
+    u8 padC[4];
+    u32 count;
+} Mgr99C;
+typedef struct {
+    u8 pad0[0x48C];
+    s32 value;
+} ObjAC8C0;
 
-typedef struct Obj {
-    s32 unk0;
-    s32 unk4;
-    u32 flag0 : 1;
-    char padC[0x11 - 0xC];
-    u8 unk11;
-    char pad12[0x2C - 0x12];
-    s32 *unk2C;
-    char pad30[0x4C - 0x30];
-    VtblEntry *vtbl;
-} Obj;
+extern s32 D_00627098[2];
+extern Mgr99C *D_0055F99C[];
+s32 func_001B1E60(s32 *);
+s32 func_0014EBA0(s32 *);
+s32 func_003047E8(Mgr99C *, Entry99C *);
+s32 func_00396F20(s32);
 
-extern s32 D_00627098[];
-extern s8 D_0055F920[];
-
-void func_0014EBA0(s32 *);
-s32 func_002F2098(s32 *);
-
-void func_001AC748(void) {
-    func_0014EBA0(D_00627098);
+s32 func_001ABFB0(void) {
+    return func_001B1E60((s32 *)&D_00628730);
 }
 
-s32 func_001AC768(Obj *this) {
-    if (this->flag0 == 1) {
-        s32 *p = this->unk2C;
-
-        if (*p & 0x20000) {
-            this->vtbl[3].pfn((char *)this + this->vtbl[3].delta, 1, 0);
-        } else {
-            this->vtbl[3].pfn((char *)this + this->vtbl[3].delta, 0, 0);
-            *p |= 0x40000;
+void func_001AC470(s32 arg0) {
+    u32 i;
+    u32 n = D_0055F99C[0]->count;
+    for (i = 0; i < n; i++) {
+        Entry99C *e = &D_0055F99C[0]->entries[i];
+        if (e->type == 0x63 && e->x40 == arg0) {
+            func_003047E8(D_0055F99C[0], e);
+            break;
         }
     }
-    return 0;
 }
 
-s32 func_001AC808(Obj *this) {
-    s32 *p = this->unk2C;
-
-    if (*p & 0x20000) {
-        if (this->flag0 == 1) {
-            this->vtbl[3].pfn((char *)this + this->vtbl[3].delta, 0, 0);
-        }
-    } else if (*p & 0x40000) {
-        if (this->flag0 == 0) {
-            *p &= ~0x40000;
-            this->vtbl[3].pfn((char *)this + this->vtbl[3].delta, 1, 0);
-        }
-    }
-    return 0;
+s32 func_001AC748(void) {
+    return func_0014EBA0(D_00627098);
 }
 
-s32 func_001AC8F8(Obj *this) {
-    if (this->unk11 == D_0055F920[0]) {
-        if (this->unk0 != 3 && this->unk0 != 2 && this->flag0) {
-            func_002F2098(this->unk2C);
-        }
+void func_001AC8C0(ObjAC8C0 *arg0) {
+    if (arg0 != NULL && arg0->value != -1) {
+        func_00396F20(arg0->value);
     }
-    return 0;
 }

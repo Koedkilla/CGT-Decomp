@@ -1,4 +1,4 @@
-/* machine draft (m2c), tried by autopilot */
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,11 +16,11 @@ M2C_UNK func_003543E8(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_0042AEF0();                            /* extern */
 s32 func_0043B278();                                /* extern */
 M2C_UNK func_0043BBB8(void *);                      /* extern */
-s32 func_0043DA50(void *);                          /* extern */
-s32 func_00459CA8(void *, void *, M2C_UNK, s32, s64); /* extern */
-s32 func_0045B858(void *);                          /* extern */
 M2C_UNK func_004C7374(void *, M2C_UNK, M2C_UNK);    /* extern */
 void *func_004CA198(M2C_UNK);                       /* extern */
+s32 gs_peer_0043da50(void *);                       /* extern */
+s32 gs_peer_00459ca8(void *, void *, M2C_UNK, s32, s64); /* extern */
+s32 gs_peer_0045b858(void *);                       /* extern */
 extern M2C_UNK D_006107F8;
 extern M2C_UNK D_00610830;
 extern s32 D_007A73C0;
@@ -49,7 +49,7 @@ void *func_0043B318(s32 arg0) {
             M2C_FIELD(temp_2, s8 *, 0x60) = 0;
             M2C_FIELD(temp_2, s32 *, 0x1794) = 0;
             var_3 = arg0;
-            if (func_0043DA50(temp_2) != 0) {
+            if (gs_peer_0043da50(temp_2) != 0) {
                 var_5 = temp_2 + 0x17A4;
                 temp_2_2 = var_3 + 0x60;
                 if ((var_3 | (s32) var_5) & 7) {
@@ -93,7 +93,7 @@ void *func_0043B318(s32 arg0) {
                 M2C_ERROR(/* unknown instruction: sdr $v0, ($a1) */);
                 M2C_ERROR(/* unknown instruction: sdl $a2, 0xf($a1) */);
                 M2C_FIELD(var_5, s32 *, 0x10) = temp_7;
-                if ((func_00459CA8(temp_2, var_5, M2C_ERROR(/* unknown instruction: sdr $a2, 0x8($a1) */), temp_7, var_8) != 0) && (func_0045B858(temp_2) != 0)) {
+                if ((gs_peer_00459ca8(temp_2, var_5, M2C_ERROR(/* unknown instruction: sdr $a2, 0x8($a1) */), temp_7, var_8) != 0) && (gs_peer_0045b858(temp_2) != 0)) {
                     M2C_FIELD(temp_2, s32 *, 0x1F08) = 0;
                     return temp_2;
                 }

@@ -1,38 +1,87 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-static s32 m2c_sp[64];
-M2C_UNK func_00178D80(); /* extern */
-s32 func_00181698();                                /* extern */
-s32 func_001818B0();                                /* extern */
+typedef struct VtEntry {
+    s16 delta;
+    s16 index;
+    void (*pfn)();
+} VtEntry;
+typedef struct NetMgr {
+    u8 pad0[0x214];
+    VtEntry *vt;
+} NetMgr;
+typedef struct NetPlayer {
+    u8 pad0[0x11];
+    u8 unk11;
+    u8 pad12[2];
+    struct NetPlayer *unk14;
+    u8 pad18[0x1378 - 0x18];
+    unsigned long unk1378;
+} NetPlayer;
+typedef struct {
+    s16 delta;
+    u8 pad2[2];
+    s32 value4;
+} MsgArg;
+extern NetMgr *D_005627C8[];
+extern s8 D_0055F920[];
+extern u8 D_00552374[];
+NetPlayer *func_00317658(s32, s32, s32);
+void func_001801D0(void);
+s32 func_00181698(void);
+s32 func_001818B0(void);
+void func_00178D80(s32, void *, s32, s32);
 
-s32 func_001784F0(void *arg0, void *arg1) {
-    if (func_00181698() != 0) {
-        if ((func_001818B0() != 0) && (arg1 != NULL)) {
-            func_00178D80(3, m2c_sp, 1, 0, 0x11, M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg1, s32 *, 4), 1);
-            return 1;
+static s32 net_player_is_local(NetPlayer *p) {
+    return p->unk11 == D_0055F920[0];
+}
+
+s32 func_00174CE8(void) {
+    u8 count = 0;
+    NetMgr *n = D_005627C8[0];
+    VtEntry *e = &n->vt[75];
+    ((void (*)(void *))e->pfn)((u8 *)n + e->delta);
+    for (NetPlayer *p = func_00317658(D_0055F9C0, D_0055F920[0], 1); p != NULL; p = p->unk14) {
+        if (net_player_is_local(p) == 1) {
+            if (!((u8)(p->unk1378 >> 50) & 1)) {
+                count++;
+            }
         }
-        /* Duplicate return node #5. Try simplifying control flow for better match */
-        return 0;
+    }
+    D_00552374[0] = count;
+    func_001801D0();
+    return 1;
+}
+
+void func_00178408(void *a, MsgArg *b, s32 c) {
+    s32 buf[8];
+    if (b != NULL && func_00181698() == 1) {
+        buf[0] = 0x18;
+        buf[1] = b->value4;
+        buf[2] = a == NULL ? 0 : *(s16 *)a;
+        buf[3] = a == NULL ? 0 : *(s32 *)((u8 *)a + 4);
+        buf[6] = 2;
+        func_00178D80(3, buf, c, 0);
+    }
+}
+
+void func_00178498(void *a) {
+    s32 buf[8];
+    if (func_00181698() == 1) {
+        buf[0] = 0x19;
+        buf[1] = *(s32 *)((u8 *)a + 4);
+        buf[6] = 0;
+        func_00178D80(3, buf, 1, 0);
+    }
+}
+
+s32 func_001784F0(void *a, void *b) {
+    s32 buf[8];
+    if (func_00181698() != 0 && func_001818B0() != 0 && b != NULL) {
+        buf[0] = 0x11;
+        buf[1] = *(s32 *)((u8 *)a + 4);
+        buf[2] = *(s32 *)((u8 *)b + 4);
+        buf[6] = 1;
+        func_00178D80(3, buf, 1, 0);
+        return 1;
     }
     return 0;
 }

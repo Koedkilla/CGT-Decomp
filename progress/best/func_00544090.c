@@ -1,42 +1,57 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-static s32 m2c_sp[64];
-s32 func_004BD7E0();                    /* extern */
-s32 func_005380F0();                                /* extern */
-M2C_UNK func_00543FF0();    /* extern */
+typedef struct { u8 pad[0x1C]; u32 align; } ArrOwner44758;
+typedef struct { u8 pad[0x0C]; s32 unkC; u8 pad10[0x0C]; s32 unk1C; } Obj44900;
+typedef struct { u8 pad[0x1C4]; void *vptr; u8 pad1C8[0x84]; s32 unk24C; s32 unk250; } Obj44970;
+typedef struct { u8 pad[0x0C]; s32 unkC; u8 pad10[0x0C]; s32 unk1C; } Obj44090;
+void *func_004BD800(u32 size, s32 heap);
+void *func_004BD7E0(s32 size, s32 heap);
+void *func_002D0C90(void *p);
+void *func_00544800(void);
+void *func_005380F0(void);
+void func_00543FF0(Obj44090 *self, s32 count, void **out, s32 heap);
+void func_004BD8B8(void *p);
+void func_004BD898(void *p);
+void func_004174E0(void *p, s32 n);
 extern s32 D_0057A6E0;
+extern s32 D_00567B90;
+extern s32 D_00567B94;
+extern u8 D_005E0050[];
 
-s32 func_00544090(void *arg0) {
-    s32 sp0;
-
-    if (D_0057A6E0 != 0) {
-        return func_005380F0();
+void func_00544758(ArrOwner44758 *self, s32 count, void **out, s32 heap) {
+    u8 *raw = func_004BD800(count * 0x340 + self->align, heap);
+    u32 align = self->align;
+    u32 rem = (u32)raw % align;
+    u8 *p = raw + (align - rem);
+    if (rem != 0) align = rem;
+    p[-1] = align;
+    *out = p;
+    while (count-- != 0) { func_002D0C90(p); p += 0x340; }
+}
+void *func_00544900(Obj44900 *self) {
+    void *result;
+    if (D_0057A6E0) return func_00544800();
+    result = NULL;
+    if (self->unk1C == 0) result = func_002D0C90(func_004BD7E0(0x340, self->unkC));
+    else {
+        void func_00544758(ArrOwner44758 *, s32, void **, s32);
+        func_00544758((ArrOwner44758 *)self, 1, &result, 0x63);
     }
-    sp0 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x1C) == 0) {
-        sp0 = func_004BD7E0(0x6C, M2C_FIELD(arg0, s32 *, 0xC));
-    } else {
-        func_00543FF0(1, m2c_sp, 0x63);
-    }
-    return sp0;
+    return result;
+}
+void func_00544970(Obj44970 *self, s32 arg1) {
+    if (self->unk250 != 0) func_004BD8B8((void *)self->unk250);
+    if (self->unk24C != 0) func_004BD8B8((void *)self->unk24C);
+    self->vptr = D_005E0050;
+    D_00567B90 -= 1;
+    D_00567B94 -= 0x20;
+    func_004174E0((u8 *)self + 0x148, 2);
+    if (arg1 & 1) func_004BD898(self);
+}
+void *func_00544090(Obj44090 *self) {
+    void *result;
+    if (D_0057A6E0) return func_005380F0();
+    result = NULL;
+    if (self->unk1C == 0) result = func_004BD7E0(0x6C, self->unkC);
+    else func_00543FF0(self, 1, &result, 0x63);
+    return result;
 }

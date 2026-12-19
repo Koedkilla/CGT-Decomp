@@ -1,112 +1,41 @@
-/* identical to func_001071B0 (matched), with its names changed by decomp.wtf */
-extern u8 D_0054EF78[12];
-extern s32 D_0055F9C0[3];
-extern s8 D_0055F920[12];
-
-s32 func_00105FE0(s32);
-void *func_00317658(s32, s32, s32);
-f32 func_001A18B0(s32);
-
+/* identical to func_001071B0 (matched), with its names changed by decompdecomp */
+s32 D_0054EF78;
+struct LocalList { s32 unk0; s32 value; u8 pad8[0xC]; struct LocalList *next; };
+typedef struct LocalList LocalList;
 typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    s32 f2C;
-} D_628730_t;
+    u8 pad0[0x10]; u8 unk10[0x90]; u8 unkA0[0x10]; u8 unkB0[0x30];
+    unsigned long bits0:7; unsigned long flag7:1; unsigned long bits8:56;
+} Obj105F60Local;
+s32 func_00317658(s32, s32, s32);
+s32 func_00105FE0(s32);
+s32 func_00344648(s32, Obj105F60Local *, void *, void *, void *);
+extern s32 D_0055F9C4[2];
 
-void func_0010AD58(s32 arg0) {
-    *(s32 *)(void *)D_0054EF78 = arg0;
+void func_00107578(u32 idx, s32 **outEntries, u32 *outCount) {
+    u32 count = *(u32 *)((char *)&D_00628730 + 4);
+    if (idx < count) {
+        u32 *buckets = *(u32 **)((char *)&D_00628730 + 0x10);
+        buckets += idx * 2;
+        *outEntries = (s32 *)buckets[0];
+        *outCount = buckets[1];
+    } else {
+        *outEntries = 0;
+        *outCount = 0;
+    }
 }
 
 s32 func_001071C0(s32 arg0) {
-    void *p;
-
-    p = func_00317658(D_0055F9C0[0], D_0055F920[0], 1);
-    if (p != 0) {
-        do {
-            if (func_00105FE0(*(s32 *)((u8 *)p + 4)) == arg0) {
-                return 1;
-            }
-            p = *(void **)((u8 *)p + 0x14);
-        } while (p != 0);
+    LocalList *p;
+    for (p = (LocalList *)func_00317658(*(s32 *)(u32)0x0055F9C0, *(s8 *)(u32)0x0055F920, 1);
+         p != 0; p = p->next) {
+        if (func_00105FE0(p->value) == arg0) return 1;
     }
     return 0;
 }
 
-s32 *func_00107230(s32 *arg0) {
-    D_628730_t *d = (D_628730_t *)(void *)&D_00628730;
-    s32 count;
-    s32 *arr;
+void func_0010AD58(s32 arg0) { D_0054EF78 = arg0; }
 
-    if (d->fC == 0) {
-        return 0;
-    }
-    count = d->f4;
-    arr = (s32 *)d->f10;
-    if (count != 0) {
-        do {
-            s32 icount = arr[1];
-            s32 *p = (s32 *)arr[0];
-            s32 key = arg0[1];
-
-            if (icount != 0) {
-                do {
-                    if (*p == key) {
-                        return p;
-                    }
-                    icount--;
-                    p += 2;
-                } while (icount != 0);
-            }
-            count--;
-            arr += 2;
-        } while (count != 0);
-    }
-    return 0;
-}
-
-void func_001072A8(void *arg0, s32 arg1) {
-    D_628730_t *d = (D_628730_t *)(void *)&D_00628730;
-    s32 count;
-    s32 *arr;
-
-    if (d->fC == 0) {
-        return;
-    }
-    {
-        s32 key = *(s32 *)((u8 *)arg0 + 4);
-        if (d->f2C != 0 && func_001A18B0(key) > 0.0f) {
-            return;
-        }
-        count = d->f4;
-        if (count == 0) {
-            return;
-        }
-        arr = (s32 *)d->f10;
-        do {
-            s32 icount = arr[1];
-            s32 *p = (s32 *)arr[0];
-            s32 *next = arr + 2;
-
-            if (icount != 0) {
-                do {
-                    if (*p == key) {
-                        p[1] = arg1;
-                    }
-                    icount--;
-                    p += 2;
-                } while (icount != 0);
-            }
-            count--;
-            arr = next;
-        } while (count != 0);
-    }
+void func_00105F60(Obj105F60Local *obj) {
+    obj->flag7 = func_00344648(D_0055F9C4[0], obj,
+        obj->unk10, obj->unkA0, obj->unkB0);
 }

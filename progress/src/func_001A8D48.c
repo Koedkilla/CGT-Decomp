@@ -1,4 +1,5 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G0, tried by autopilot */
+/* identical to func_0017B2C8 in SLUS-21045 VN (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,6 +16,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_00228C88(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK func_00228D28(s32, f32);                    /* extern */
 s32 func_003192A0(s32, s32);                        /* extern */
+extern s32 D_0055F9C0;
 
 void func_001A8D48(s32 arg0, f32 fparg0) {
     s32 temp_2;

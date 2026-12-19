@@ -1,39 +1,83 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-/* M2C_S128: m2c spells 128-bit loads/stores (lq/sq) as s128; without a 128-bit type those drafts never compile */
-#if defined(__GNUC__) && defined(__mips__)
-typedef int s128 __attribute__((mode(TI)));
-typedef unsigned int u128 __attribute__((mode(TI)));
-#else
-typedef struct { long long lo, hi; } s128;
-typedef struct { unsigned long long lo, hi; } u128;
-#endif
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Vec2f {
+    f32 x;
+    f32 y;
+} Vec2f;
 
-static s32 m2c_sp[64];
-u16 *func_0038F400();          /* extern */
-extern s32 D_0055F9E0;
+typedef struct QNode {
+    u16 flags;
+    u16 unk2;
+    struct QNode *children;
+    f32 cx;
+    f32 cy;
+    f32 half;
+} QNode;
 
-u16 *func_0038F838(void *arg0) {
-    u16 *temp_2;
-    u16 *var_2;
+typedef struct QObj {
+    u16 flags;
+    u16 unk2;
+    void *unk4;
+    f32 x;
+    f32 y;
+    f32 r;
+} QObj;
 
-    temp_2 = func_0038F400(D_0055F9E0, m2c_sp, (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg0, f32 *, 0x10)) - 31.25f, M2C_FIELD(arg0, f32 *, 0xC) - 31.25f);
-    if ((temp_2 == NULL) || (var_2 = temp_2, ((*temp_2 & 1) == 0))) {
-        var_2 = func_0038F400(D_0055F9E0, m2c_sp, M2C_FIELD(arg0, f32 *, 0xC) + 31.25f);
-        if ((var_2 == NULL) || !(*var_2 & 1)) {
-            var_2 = NULL;
-        }
+extern Vec2f D_00652248;
+extern Vec2f D_00652250;
+extern QNode *D_0055F9E0;
+
+QNode *func_0038F400(QNode *node, Vec2f *pt)
+{
+    s32 idx = 0;
+
+    if (pt->x < D_00652248.x || pt->y < D_00652248.y || D_00652250.x < pt->x || D_00652250.y < pt->y) {
+        return NULL;
     }
-    return var_2;
+    if (node->children == NULL) {
+        return node;
+    }
+    if (node->cx < pt->x) {
+        idx = 1;
+    }
+    if (node->cy < pt->y) {
+        idx |= 2;
+    }
+    return func_0038F400(&node->children[idx], pt);
+}
+
+QNode *func_0038F838(QObj *obj)
+{
+    Vec2f pt;
+    QNode *n;
+
+    pt.x = obj->x - obj->r - 31.25f;
+    pt.y = obj->y - 31.25f;
+    n = func_0038F400(D_0055F9E0, &pt);
+    if (n != NULL && (n->flags & 1)) {
+        return n;
+    }
+    pt.y = obj->y + 31.25f;
+    n = func_0038F400(D_0055F9E0, &pt);
+    if (n != NULL && (n->flags & 1)) {
+        return n;
+    }
+    return NULL;
+}
+
+QNode *func_0038F8F8(QObj *obj)
+{
+    Vec2f pt;
+    QNode *n;
+
+    pt.x = obj->x + obj->r + 31.25f;
+    pt.y = obj->y - 31.25f;
+    n = func_0038F400(D_0055F9E0, &pt);
+    if (n != NULL && (n->flags & 1)) {
+        return n;
+    }
+    pt.y = obj->y + 31.25f;
+    n = func_0038F400(D_0055F9E0, &pt);
+    if (n != NULL && (n->flags & 1)) {
+        return n;
+    }
+    return NULL;
 }

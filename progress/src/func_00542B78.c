@@ -1,81 +1,23 @@
-/* identical to func_0027ECD8 (matched), with its names changed by decompdecomp */
-typedef struct {
-    u8 pad0[0x40];
-    u8 unk40[0x34];
-    u8 unk74;
-    u8 pad75[2];
-    s8 unk77;
-} MenuObj;
-
-typedef struct {
-    u8 pad0[0x3C];
-    s32 flags;      /* 0x3C */
-    f32 value;      /* 0x40 */
-} Slider;
-
-typedef struct {
-    u8 pad0[0x20];
-    void *vt20;     /* 0x20 */
-    u8 pad24[0x10];
-    void *vt34;     /* 0x34 */
-} DtorObj;
-
-extern u8 D_005DE5F8[];
-extern u8 D_005DE610[];
-
-s32 func_00250FB0(MenuObj *, s32);
-void func_0027E8E8(MenuObj *);
-void func_0027E910(MenuObj *);
-void func_0027E960(MenuObj *);
-void func_0027EC40(Slider *, f32);
-void func_003CCBD0(DtorObj *);
-
-s32 func_0027E840(MenuObj *obj, s32 msg)
+/* identical to func_0027F960 (matched), with its names changed by decompdecomp */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+M2C_UNK func_003CCBD0();
+extern M2C_UNK D_005DE5F8;
+extern M2C_UNK D_005DE610;
+void func_00542B78(void *arg0)
 {
-    func_00250FB0(obj, msg);
-    switch (msg) {
-    case 0x1D:
-        func_0027E8E8(obj);
-        return 1;
-    case 0x1F5:
-        func_0027E910(obj);
-        return 1;
-    case 0x17:
-    case 0x18:
-        func_0027E960(obj);
-        return 1;
-    }
-    return 0;
-}
-
-s32 func_0027EB88(Slider *self, s32 msg)
-{
-    switch (msg) {
-    case 0x1D:
-    case 0x1E:
-        func_0027EC40(self, 0.0f);
-        self->flags |= 0x700;
-        return 1;
-    }
-    return 0;
-}
-
-void func_0027EC40(Slider *self, f32 v)
-{
-    self->value = v;
-    if (v <= 0.0f) {
-        self->value = 0.01f;
-        return;
-    }
-    if (v >= 1.0f) {
-        self->value = 1.0f;
-    }
-}
-
-void func_00542B78(DtorObj *self)
-{
-    self->vt34 = D_005DE5F8;
-    self->vt20 = D_005DE610;
-    do { } while (0);
-    func_003CCBD0(self);
+  *((M2C_UNK **) (((s8 *) arg0) + 0x34)) = &D_005DE5F8;
+  *((M2C_UNK **) (((s8 *) arg0) + 0x20)) = &D_005DE610;
+ do { } while (0);
+  func_003CCBD0();
 }

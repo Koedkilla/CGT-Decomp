@@ -1,37 +1,41 @@
-/* machine draft (m2c), tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-void func_00435E80(s64 arg2, s64 arg3, s64 arg4, s64 arg5, s64 arg6, s64 arg7, f32 fparg0, f32 fparg2, f32 fparg4, f32 fparg6) {
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 sp3C;
-    s64 sp40;
-    s64 sp48;
-    s64 sp50;
-    s64 sp58;
-    s64 sp60;
-    s64 sp68;
+extern s32 func_00297150(s32, s32, s32, s32);
+extern void func_00437470(void);
+extern void func_004C7848(s32, const char *);
+extern s32 D_00569114;
+extern char D_00569118[];
+extern char D_00569158[];
+extern char *D_00569164;
 
-    sp40 = arg2;
-    sp48 = arg3;
-    sp50 = arg4;
-    sp58 = arg5;
-    sp60 = arg6;
-    sp68 = arg7;
-    sp30 = fparg0;
-    sp34 = fparg2;
-    sp38 = fparg4;
-    sp3C = fparg6;
+s32 func_00437400(s32 arg0, s32 arg1) {
+    D_00569164 = D_00569118;
+    func_00437470();
+    func_004C7848(arg0 + arg1, D_00569158);
+    return func_00297150(D_00569114, arg0, arg1 + 7, 0);
+}
+
+extern void gs_gp_00435df0(s32, s32, s32);
+void func_004363A0(s32 **arg0, s32 arg1) {
+    gs_gp_00435df0(*arg0, arg1, 0x100);
+}
+
+struct Obj36360 { unsigned char pad[0x434]; s32 unk434; };
+void func_00436360(struct Obj36360 **arg0, s32 arg1, s32 arg2) {
+    struct Obj36360 *obj = *arg0;
+    gs_gp_00435df0((s32)obj, arg2, 0x100);
+    obj->unk434 = arg1;
+}
+
+void func_00435E80(s64 arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5, s64 arg6, s64 arg7,
+                   f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    volatile s64 i2 = arg2;
+    volatile s64 i3 = arg3;
+    volatile s64 i4 = arg4;
+    volatile s64 i5 = arg5;
+    volatile s64 i6 = arg6;
+    volatile s64 i7 = arg7;
+    volatile f32 f0 = farg0;
+    volatile f32 f1 = farg1;
+    volatile f32 f2 = farg2;
+    volatile f32 f3 = farg3;
 }

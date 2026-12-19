@@ -1,57 +1,75 @@
-/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-void *func_003192A0(s32, s32);                      /* extern */
+void *func_003192A0(s32, s32);
+void func_001E9EB8(void *, void *, s32, s32, s32);
+s32 func_001FB538(void *);
+void func_001E6F28(void *, s32, s32, s32, s32);
+s32 func_00347AE8(s32);
+s32 func_00403D28(s32, s32, s32);
+void func_002D4BF0(s32, s32);
+void func_002D22E0(s32);
+extern s32 D_0056167C;
 
 s32 func_001A7768(s32 arg0) {
-    s32 var_5;
-    s32 var_6;
-    void **var_3;
-    void *temp_2;
-    void *temp_2_2;
-    void *temp_4;
-
-    temp_2 = func_003192A0(D_0055F9C0, arg0);
-    if (temp_2 != NULL) {
-        if (M2C_FIELD(temp_2, s32 *, 0) == 1) {
-            var_3 = M2C_FIELD(temp_2, void ***, 0xA18);
-            var_6 = 0;
-loop_3:
-            temp_2_2 = *var_3;
-            if (temp_2_2 == NULL) {
-                var_6 += 1;
-                goto block_12;
-            }
-            temp_4 = M2C_FIELD(temp_2_2, void **, 0x20);
-            var_5 = 0;
-            if (M2C_FIELD(temp_4, s32 *, 0) == 5) {
-                var_5 = ((M2C_FIELD(temp_4, s32 *, 0xEC) ^ 0xA) != 0) ? 0 : 1;
-            }
-            if (var_5 != 1) {
-                var_6 += 1;
-block_12:
-                var_3 += 4;
-                if (var_6 >= 0x28) {
-                    goto block_13;
-                }
-                goto loop_3;
-            }
-            return 1;
+    void *obj = func_003192A0(D_0055F9C0, arg0);
+    if (obj == NULL) return 1;
+    if (*(s32 *)obj != 1) return 0;
+    void **item = *(void ***)((s8 *)obj + 0xA18);
+    for (s32 i = 0; i < 0x28; i++, item++) {
+        if (*item == NULL) continue;
+        s32 *info = *(s32 **)((s8 *)*item + 0x20);
+        s32 valid = 0;
+        if (info[0] == 5) {
+            valid = 1;
+            if (info[0xEC / 4] != 10) valid = 0;
         }
-        /* Duplicate return node #14. Try simplifying control flow for better match */
-        return 0;
+        if (valid != 1) continue;
+        return 1;
     }
-block_13:
     return 0;
+}
+s32 func_001A7998(s32 arg0) {
+    void *obj = func_003192A0(D_0055F9C0, arg0);
+    if (obj == NULL) return 0;
+    void *vtable = *(void **)((s8 *)obj + 0x4C);
+    s16 offset = *(s16 *)((s8 *)vtable + 0xF0);
+    void *(*callback)(void *) = *(void *(**)(void *))((s8 *)vtable + 0xF4);
+    void *ret = callback((s8 *)obj + offset);
+    s32 result = 0;
+    if (ret != NULL) {
+        s32 *info = *(s32 **)((s8 *)ret + 0x20);
+        if (info[0] == 5) {
+            s32 code = info[0xEC / 4];
+            if (code == 6) goto success;
+            if (code == 0x1B) goto success;
+        }
+    }
+    return result;
+success:
+    result = 1;
+    return result;
+}
+void func_001A6BE0(s32 arg0, s32 arg1) {
+    void *obj = func_003192A0(D_0055F9C0, arg0);
+    if (obj != NULL) {
+        if (arg1 != 0)
+            *(s32 *)((s8 *)obj + 0xF00) |= 0x20000;
+        else
+            *(s32 *)((s8 *)obj + 0xF00) &= 0xFFFDFFFF;
+    }
+}
+void func_001A6B60(s32 arg0, s32 arg1) {
+    void *obj = func_003192A0(D_0055F9C0, arg0);
+    void **item = *(void ***)((s8 *)obj + 0xA18);
+    s32 i = 0;
+    while (i < 0x28) {
+        void *entry = *item;
+        i++;
+        if (entry != NULL) {
+            if (*(s32 *)((s8 *)entry + 4) == arg1) {
+                func_001E9EB8(obj, entry, 0, 0, 0);
+                return;
+            }
+        }
+        item++;
+    }
 }

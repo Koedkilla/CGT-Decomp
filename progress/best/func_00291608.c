@@ -1,15 +1,25 @@
-extern u32 D_00557880[4];
-extern u32 D_005FB1E0[3];
-extern u32 D_005FB2A8[4];
+/* machine draft (m2c) for ee-gcc-2.9-991111 -O2 -G0, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-u32 *func_00291608(void) {
-    u32 *p = D_00557880;
+extern M2C_UNK D_00557880;
+extern M2C_UNK D_005FB1E0;
+extern M2C_UNK D_005FB2A8;
 
-    if (p[0] == 0) {
-        if (p != NULL) {
-            p[0] = (u32)D_005FB1E0;
-            p[1] = (u32)D_005FB2A8;
-        }
+M2C_UNK *func_00291608(void) {
+    if ((M2C_FIELD(&D_00557880, M2C_UNK **, 0) == NULL) && (&D_00557880 != NULL)) {
+        M2C_FIELD(&D_00557880, M2C_UNK **, 4) = &D_005FB2A8;
+        M2C_FIELD(&D_00557880, M2C_UNK **, 0) = &D_005FB1E0;
     }
-    return D_00557880;
+    return &D_00557880;
 }

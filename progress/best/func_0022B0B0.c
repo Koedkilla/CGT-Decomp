@@ -1,37 +1,39 @@
-/* machine draft (m2c) for ee-gcc-2.95.3 -O2 -G8, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef int s128 __attribute__((mode(TI)));
+typedef struct B168Obj {
+    u8 pad0[0x48C];
+    s32 unk48C;
+} B168Obj;
+void func_00397280(s32, s128 *, s128 *);
+void func_0022B168(B168Obj *obj, s128 a, s128 b) {
+    if ((u32)obj->unk48C != 0xFFFFFFFFu) {
+        func_00397280(obj->unk48C, &a, &b);
+    }
+}
 
-M2C_UNK func_00397638(s32, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_003976A0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_00397708(s32, M2C_UNK);                /* extern */
-extern M2C_UNK func_00183A88;
-
-void func_0022B0B0(void *arg0, s32 arg1) {
-    s32 temp_16;
-
-    temp_16 = M2C_FIELD(arg0, s32 *, 0x48C);
-    if (temp_16 != 0xFFFFFFFF) {
-        if (arg1 != 1) {
-            M2C_FIELD(arg0, s8 *, 0x1464) = 1;
-            func_00397638(temp_16, 0, NULL, 1);
-            func_00397708(temp_16, 1);
-            func_003976A0(temp_16, 1);
+typedef struct B0B0Object {
+    u8 pad0[0x48C];
+    s32 unk48C;
+    u8 pad490[0xFD4];
+    u8 state1464;
+} B0B0Object;
+typedef void (*B0B0Callback)(void);
+s32 func_00397638(s32, s32, B0B0Callback, s32);
+s32 func_00397708(s32, s32);
+s32 func_003976A0(s32, s32);
+extern void func_00183A88(void);
+void func_0022B0B0(B0B0Object *obj, s32 mode) {
+    s32 id = obj->unk48C;
+    if ((u32)id != 0xFFFFFFFFu) {
+        if (mode == 1) {
+            obj->state1464 = 3;
+            func_00397638(id, 1, func_00183A88, 1);
+            func_00397708(id, 1);
+            func_003976A0(id, 0);
         } else {
-            M2C_FIELD(arg0, s8 *, 0x1464) = 3;
-            func_00397638(temp_16, 1, &func_00183A88, 1);
-            func_00397708(temp_16, 1);
-            func_003976A0(temp_16, 0);
+            obj->state1464 = 1;
+            func_00397638(id, 0, (B0B0Callback)0, 1);
+            func_00397708(id, 1);
+            func_003976A0(id, 1);
         }
     }
 }
