@@ -38,5 +38,5 @@ When a function is close but not matching, use [decomp-permuter](https://github.
 
 - Watch for `$gp`-relative accesses — the GP value is `0x62BAF0`.
 - Section order: `.text`, `.data`, `.rodata`, `.gcc_except_table`, `.sdata`, `.sbss`, `.bss`.
-- Compiler: `ee-gcc-2.95.3` with `-O2 -G8`.
+- Compilers: `ee-gcc-2.95.3` (`-O2 -G8`) and `ee-gcc-2.96` (`-O2 -G0`), with per-range functions built under `ee-gcc-2.95.2` and `ee-gcc-2.9-991111` (`-O1`/`-O2`, `-G0`/`-G8`, `-Wa,-G4`).
 - Some functions may require `-mno-split-addresses` or other per-file flags.

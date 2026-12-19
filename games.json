@@ -1,5 +1,4 @@
 {
-  "$schema": "https://recomp.fyi/schema/v1.json",
   "series": "Conflict",
   "games": [
     {
@@ -8,7 +7,7 @@
       "year": 2005,
       "platform": "ps2",
       "arch": "mips:r5900",
-      "compiler": "ee-gcc-2.95.3",
+      "compiler": "ee-gcc-2.95.3 / ee-gcc-2.96",
       "repository": ".",
       "versions": [
         {
@@ -24,6 +23,16 @@
           "serial": "SLES-52573"
         }
       ]
+    },
+    {
+      "id": "cgt-pc",
+      "title": "Conflict: Global Terror",
+      "year": 2005,
+      "platform": "pc",
+      "arch": "x86",
+      "compiler": "MSVC/7.1",
+      "repository": null,
+      "status": "in-progress"
     },
     {
       "id": "cds",
@@ -48,9 +57,10 @@
       "title": "Conflict: Vietnam",
       "year": 2004,
       "platform": "ps2",
-      "serial": "SLUS-20865",
+      "serial": "SLUS-21045",
+      "compiler": "ee-gcc-2.95.3",
       "repository": null,
-      "status": "planned"
+      "status": "in-progress"
     },
     {
       "id": "cdo",

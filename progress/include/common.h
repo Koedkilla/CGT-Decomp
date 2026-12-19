@@ -58,3 +58,15 @@ s32 D_00628758;
 /* 12-byte bss global used by func_001071B0; declared without extern so compiler emits
    the lui/sw pattern matching the ROM. */
 s32 D_0062875C;
+
+/* Net GUI vector used by func_0010BAC8: 8-byte elements; +0 data, +4 capacity,
+   +0xC count. */
+typedef struct S_NetGuiVec_0010BAC8 {
+    u8 *data;
+    s32 capacity;
+    s32 unk_08;
+    s32 count;
+} S_NetGuiVec_0010BAC8;
+void func_0010B5F0(S_NetGuiVec_0010BAC8 *vec);
+
+typedef struct S_ovl_netgui_a_func_001001D0_arg2 { s32 unk_00; f32 unk_04; volatile s32 unk_08; f32 unk_0C; } S_ovl_netgui_a_func_001001D0_arg2;

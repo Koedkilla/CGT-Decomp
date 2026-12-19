@@ -7,7 +7,7 @@ This file provides context for AI coding agents working on this codebase.
 - **Game:** Conflict: Global Terror (PS2, 2005)
 - **Serial:** `SLUS-21172`
 - **Platform:** PlayStation 2 (MIPS R5900 Emotion Engine)
-- **Compiler:** `ee-gcc-2.95.3` (SN ProDG for PS2)
+- **Compiler:** `ee-gcc-2.95.3` / `ee-gcc-2.96` (SN ProDG for PS2), plus per-range `ee-gcc-2.95.2` and `ee-gcc-2.9-991111`
 - **Decompilation tool:** [decompdecomp](https://github.com/n-delic/decompdecomp)
 - **Disassembly tool:** [splat](https://github.com/ethteck/splat) with `config/splat.yaml`
 
@@ -41,7 +41,8 @@ This validates:
 
 ## Compiler Flags
 
-Default: `-O2 -G8` with `ee-gcc-2.95.3` (SN ProDG).
+- Primary configurations: `ee-gcc-2.95.3` with `-O2 -G8` and `ee-gcc-2.96` with `-O2 -G0`
+- Per-range overrides in `compiler_ranges`: `ee-gcc-2.95.2` and `ee-gcc-2.9-991111` with `-O1`/`-O2`, `-G0`/`-G8`, and `-Wa,-G4`
 
 ## Segments
 

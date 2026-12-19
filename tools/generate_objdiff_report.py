@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -8,21 +9,43 @@ def build_report(input_path: Path, output_path: Path) -> None:
     with input_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
 
-    raw_funcs = data.get("functions", {})
+    raw_funcs = dict(data.get("functions", {}))
     if not raw_funcs:
         raise ValueError(f"No 'functions' entries found in {input_path}")
+
+    src_dir = input_path.parent / "src"
+    src_stems = {f.stem for f in src_dir.glob("*.c")} if src_dir.is_dir() else set()
+
+    sym_vram: dict[str, int] = {}
+    sym_file = input_path.resolve().parent.parent / "config" / "symbol_addrs.txt"
+    if sym_file.is_file():
+        for line in sym_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            m = re.match(r"^\s*([A-Za-z0-9_]+)\s*=\s*0x([0-9A-Fa-f]+)", line)
+            if m:
+                sym_vram[m.group(1)] = int(m.group(2), 16)
+
+    hex_tail_re = re.compile(r"(?:^|_)([0-9A-Fa-f]{6,8})$")
+    for stem in sorted(src_stems):
+        if stem not in raw_funcs:
+            vram = sym_vram.get(stem)
+            if vram is None:
+                m = hex_tail_re.search(stem)
+                if m:
+                    vram = int(m.group(1), 16)
+            if vram is not None:
+                raw_funcs[stem] = {"vram": vram, "matched_by": "progress/src"}
 
     # Deduplicate entries sharing the same VRAM address (e.g., func_001001D0 vs ovl_netgui_a_func_001001D0)
     # Preferring matched entries or prefixed overlay entries when duplicates exist.
     deduped_by_vram: dict[int, tuple[str, dict]] = {}
     for name, info in raw_funcs.items():
         vram = info.get("vram", 0)
-        is_matched = bool(info.get("matched_by"))
+        is_matched = bool(info.get("matched_by")) or (name in src_stems)
         if vram not in deduped_by_vram:
             deduped_by_vram[vram] = (name, info)
         else:
             prev_name, prev_info = deduped_by_vram[vram]
-            prev_matched = bool(prev_info.get("matched_by"))
+            prev_matched = bool(prev_info.get("matched_by")) or (prev_name in src_stems)
             if (is_matched and not prev_matched) or (
                 is_matched == prev_matched and len(name) > len(prev_name)
             ):
@@ -42,7 +65,7 @@ def build_report(input_path: Path, output_path: Path) -> None:
         else:
             size = 16
 
-        if info.get("matched_by"):
+        if bool(info.get("matched_by")) or (name in src_stems):
             fuzzy = 100.0
         else:
             # Convert decomp-permuter style score (lower = closer, 0 = match) to 0..99%

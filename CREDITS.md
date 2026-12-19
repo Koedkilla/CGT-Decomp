@@ -2,11 +2,13 @@
 
 ## Contributors
 
-*Your name here — contributions welcome!*
+- [Koedkilla](https://github.com/Koedkilla) — Project founder & maintainer
+
+*Contributions welcome!*
 
 ## Acknowledgments
 
-This project's structure and conventions are inspired by the [OpenRAC](https://github.com/OpenRAC) decompilation projects:
+This project's repository structure and conventions are inspired by the [OpenRAC](https://github.com/OpenRAC) decompilation projects.
 
 ## Tools
 
